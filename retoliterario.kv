@@ -1,0 +1,107 @@
+#:kivy 2.0.0
+
+ScreenManager:
+    id: screen_manager
+
+    # Pantalla de presentación (inicio)
+    Screen:
+        name: 'presentacion'
+        BoxLayout:
+            orientation: 'vertical'
+            padding: 20
+            spacing: 20
+
+            Label:
+                text: "¡Bienvenido a\n Reto Literario!"
+                font_size: 40
+                halign: 'center'
+                size_hint_y: 0.4
+
+            Label:
+                text: "Un juego que pone a prueba tus conocimientos literarios.\nSelecciona el autor de cada uno de los libros y\n demuestra tus conocimientos literarios.\n¡Adelante!"
+                font_size: 24
+                halign: 'center'
+                size_hint_y: 0.4
+
+
+            Button:
+                text: "Comenzar"
+                font_size: 24
+                height: 50
+                size_hint: (0.5, 0.2)
+                pos_hint: {"center_x": 0.5}
+                on_release: app.cambiar_a_juego()
+
+    # Pantalla del juego
+    Screen:
+        name: 'juego'
+        BoxLayout:
+            orientation: 'vertical'
+            padding: 10
+            spacing: 10
+
+            # El Label de la pregunta estará cerca del tope con size_hint_y bajo
+            Label:
+                id: pregunta_label
+                text: "Aquí irá la pregunta"
+                font_size: 40
+                halign: 'center'
+                size_hint_y: 0.1  # Para acercarlo al tope
+
+            # Espacio flexible entre el Label y los botones de respuesta
+            Widget:
+                size_hint_y: 0.1  # Ajusta este valor para controlar la separación
+
+            # Botones de respuestas distribuidos uniformemente
+            Button:
+                id: btn_opcion_1
+                text: "Opción 1"
+                size_hint_y: None
+                height: 40
+                spacing: 30
+                on_release: app.verificar_respuesta(self)
+
+            Button:
+                id: btn_opcion_2
+                text: "Opción 2"
+                size_hint_y: None
+                height: 40
+                spacing: 30
+                on_release: app.verificar_respuesta(self)
+
+            Button:
+                id: btn_opcion_3
+                text: "Opción 3"
+                size_hint_y: None
+                height: 40
+                spacing: 30
+                on_release: app.verificar_respuesta(self)
+
+            # Otro espacio flexible para separar los botones de respuesta de los botones inferiores
+            Widget:
+                size_hint_y: 0.2  # Este valor controla la distancia a los botones inferiores
+
+            # Aquí agregamos los botones de "Puntaje", "Continuar", y "Salir"
+            BoxLayout:
+                size_hint_y: None
+                height: 60
+                spacing: 10
+                padding: [10, 10]
+
+                Button:
+                    text: "Puntaje"
+                    size_hint_y: None
+                    height: 50
+                    on_release: app.mostrar_puntaje()
+
+                Button:
+                    text: "Continuar"
+                    size_hint_y: None
+                    height: 50
+                    on_release: app.continuar_juego()
+
+                Button:
+                    text: "Salir"
+                    size_hint_y: None
+                    height: 50
+                    on_release: app.salir_app()

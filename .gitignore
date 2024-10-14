@@ -1,0 +1,17 @@
+# Ignorar archivos y carpetas creadas por Buildozer y otro archivos que no es necesario 
+.buildozer/
+bin/
+__pycache__/
+cpython
+Lib
+share
+venv
+
+
+# Ignorar APKs o archivos pesados
+*.apk
+
+# Ignorar archivos temporales de VSC
+.vscode/
+*.swp
+*.log

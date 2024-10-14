@@ -1,0 +1,37 @@
+[app]
+# (str) Title of your application
+title = Reto Literario
+
+# (str) Package name
+package.name = retoliterario
+
+# (str) Package domain
+package.domain = org.test
+
+# (str) Source code where the main.py live
+source.dir = .
+
+# (list) Source files to include (let empty to include all the files)
+source.include_exts = py,png,jpg,kv,atlas,json
+source.include_files = libros.json
+
+# (str) Application versioning
+version = 0.2
+
+# (list) Application requirements
+requirements = python3,kivy
+
+# (list) Supported orientations
+orientation = portrait
+
+# (bool) Indicate if the application should be fullscreen or not
+fullscreen = 0
+
+# (list) The Android architectures to build for
+android.archs = arm64-v8a, armeabi-v7a
+
+# (bool) Enable Android auto backup feature (Android API >=23)
+android.allow_backup = True
+
+# (str) The format used to package the app for debug mode
+android.debug_artifact = apk
