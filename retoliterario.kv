@@ -10,7 +10,6 @@ ScreenManager:
             orientation: 'vertical'
             padding: 20
             spacing: 20
-
             Label:
                 text: "¡Bienvenido a\n Reto Literario!"
                 font_size: 40
@@ -46,8 +45,11 @@ ScreenManager:
                 text: "Aquí irá la pregunta"
                 font_size: 40
                 halign: 'center'
-                size_hint_y: 0.1  # Para acercarlo al tope
-
+                #size_hint_y: 0.1  # Para acercarlo al tope
+            Image:
+                id: libro_abierto
+                source: 'img/libro_abierto.png'
+                size_hint: (1, 0.3)
             # Espacio flexible entre el Label y los botones de respuesta
             Widget:
                 size_hint_y: 0.1  # Ajusta este valor para controlar la separación
@@ -76,7 +78,11 @@ ScreenManager:
                 height: 40
                 spacing: 30
                 on_release: app.verificar_respuesta(self)
-
+            Label:
+                id: label_capitulo
+                text: 'Capítulo 1'
+                size_hint_y: None
+                height: 40
             # Otro espacio flexible para separar los botones de respuesta de los botones inferiores
             Widget:
                 size_hint_y: 0.2  # Este valor controla la distancia a los botones inferiores
