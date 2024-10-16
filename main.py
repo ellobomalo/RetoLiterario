@@ -10,12 +10,16 @@ import json
 
 
 class RetoLiterario(App):
+    def __init__(self, **kwargs):
+        super().__init__(**kwargs)
+        self.puntaje = 0
+        self.capitulo = 1
 
     def build(self):
         Builder.load_file('retoliterario.kv')
 
         # Inicializa las variables importantes
-        self.puntaje = 0
+        #self.puntaje = 0
         self.preguntas = []  # Inicializa como una lista vacía por defecto
 
         # Cargar preguntas desde el archivo JSON con manejo de errores
@@ -73,13 +77,26 @@ class RetoLiterario(App):
 
     def verificar_respuesta(self, button):
         if button.text == self.respuesta_correcta:
+            self.puntaje += 1
             self.mostrar_mensaje_correcto(button)
+
+            if self.puntaje % 2 == 0:
+                self.capitulo += 1
+                self.animar_pase_de_pagina()
+
         else:
             self.mostrar_mensaje_erroneo(button)
+            
+    def animar_pase_de_pagina(self):
+        anim = Animation(opacity=0, duration=1) + Animation(opacity=1, duration=1)
+        anim.start(self.root.ids.libro_abierto)
+
+        # Actualizar el número de capítulo
+        self.root.ids.label_capitulo.text = f'Capítulo {self.capitulo}'
 
     def mostrar_mensaje_correcto(self, button):
         # Incrementar el puntaje en 10 por cada respuesta correcta
-        self.puntaje += 10
+        #self.puntaje += 10
 
         anim = Animation(size=(button.width * 1.2, button.height * 1.2), duration=0.2) + \
             Animation(size=(button.width, button.height), duration=0.2)
