@@ -1,5 +1,6 @@
 from kivy.app import App
 from kivy.lang import Builder
+from kivy.core.audio import SoundLoader
 from kivy.animation import Animation
 from kivy.clock import Clock
 from kivy.uix.popup import Popup
@@ -14,6 +15,7 @@ class RetoLiterario(App):
         super().__init__(**kwargs)
         self.puntaje = 0
         self.capitulo = 1
+        self.sonido_puntaje = SoundLoader.load('sounds/nuevocapitulo.mp3')  # Carga del sonido
 
     def build(self):
         Builder.load_file('retoliterario.kv')
@@ -80,12 +82,16 @@ class RetoLiterario(App):
             self.puntaje += 1
             self.mostrar_mensaje_correcto(button)
 
-            if self.puntaje % 2 == 0:
+            if self.puntaje % 3 == 0:
                 self.capitulo += 1
                 self.animar_pase_de_pagina()
+                self.reproducir_sonido_puntaje()  # Reproducir sonido
 
         else:
             self.mostrar_mensaje_erroneo(button)
+    def reproducir_sonido_puntaje(self):
+        if self.sonido_puntaje:
+            self.sonido_puntaje.play()  # Reproducir sonido
             
     def animar_pase_de_pagina(self):
         anim = Animation(opacity=0, duration=1) + Animation(opacity=1, duration=1)
