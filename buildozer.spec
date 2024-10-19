@@ -12,11 +12,15 @@ package.domain = org.test
 source.dir = .
 
 # (list) Source files to include (let empty to include all the files)
-source.include_exts = py,png,jpg,kv,atlas,json
-source.include_files = libros.json
+source.include_exts = py,png,jpg,kv,atlas,json,wav  # Añadimos wav
+source.include_files = libros.json  # Si tienes más archivos específicos, inclúyelos aquí
+
+# (list) Permissions
+android.permissions = AUDIO
+
 
 # (str) Application versioning
-version = 0.2
+version = 3
 
 # (list) Application requirements
 requirements = python3,kivy

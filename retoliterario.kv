@@ -27,6 +27,7 @@ ScreenManager:
                 text: "Comenzar"
                 font_size: 40
                 height: 50
+                width: 200  # Ajusta según lo necesario
                 size_hint: (0.5, 0.2)
                 pos_hint: {"center_x": 0.5}
                 on_release: app.cambiar_a_juego()
@@ -38,7 +39,11 @@ ScreenManager:
             orientation: 'vertical'
             padding: 5  # Reduce el margen
             spacing: 5  # Menor espacio entre el Label y la Imagen
-
+            Label:
+                id: label_capitulo
+                text: 'Capítulo 1'
+                size_hint: (1, 0.4)
+                font_size: 40
             # El Label de la pregunta estará cerca del tope con size_hint_y bajo
             Label:
                 id: pregunta_label
@@ -59,7 +64,7 @@ ScreenManager:
                 id: btn_opcion_1
                 text: "Opción 1"
                 size_hint_y: None
-                height: 40
+                height: 80
                 spacing: 30
                 on_release: app.verificar_respuesta(self)
 
@@ -67,7 +72,7 @@ ScreenManager:
                 id: btn_opcion_2
                 text: "Opción 2"
                 size_hint_y: None
-                height: 40
+                height: 80
                 spacing: 30
                 on_release: app.verificar_respuesta(self)
 
@@ -75,14 +80,10 @@ ScreenManager:
                 id: btn_opcion_3
                 text: "Opción 3"
                 size_hint_y: None
-                height: 40
+                height: 80
                 spacing: 30
                 on_release: app.verificar_respuesta(self)
-            Label:
-                id: label_capitulo
-                text: 'Capítulo 1'
-                size_hint_y: None
-                height: 40
+
             # Otro espacio flexible para separar los botones de respuesta de los botones inferiores
             Widget:
                 size_hint_y: 0.2  # Este valor controla la distancia a los botones inferiores
