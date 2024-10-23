@@ -12,11 +12,13 @@ package.domain = org.test
 source.dir = .
 
 # (list) Source files to include (let empty to include all the files)
-source.include_exts = py,png,jpg,kv,atlas,json,wav  # Añadimos wav
-source.include_files = libros.json  # Si tienes más archivos específicos, inclúyelos aquí
+source.include_exts = py,png,jpg,kv,atlas,json,wav,mp3  # Añadimos wav y mp3
+source.include_files = libros.json # Si tienes más archivos específicos, inclúyelos aquí
+source.include_dirs = sounds
 
 # (list) Permissions
-android.permissions = AUDIO
+android.permissions = AUDIO, WRITE_INTERNAL_STORAGE, WRITE_EXTERNAL_STORAGE, READ_EXTERNAL_STORAGE
+
 
 
 # (str) Application versioning

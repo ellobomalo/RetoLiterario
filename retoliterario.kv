@@ -9,27 +9,27 @@ ScreenManager:
         BoxLayout:
             orientation: 'vertical'
             padding: 20
-            spacing: 20
+            spacing: 10  # Reduce el spacing
+
             Label:
                 text: "¡Bienvenido a\n Reto Literario!"
                 font_size: 40
                 halign: 'center'
-                size_hint_y: 0.4
+                size_hint_y: 0.3
+                size_hint_min_y: 100  # Altura mínima
 
             Label:
-                text: "Un juego que pone a prueba tus conocimientos literarios.\nSelecciona el autor de cada uno de los libros y\n demuestra tus conocimientos literarios.\n¡Adelante!"
-                font_size: 30
+                text: "Prepárate para un viaje \npor el mundo de los libros. \n¿Podrás identificar \na todos los autores?"
+                font_size: 35
                 halign: 'center'
-                size_hint_y: 0.4
-
+                size_hint_y: 0.3
+                size_hint_min_y: 100  # Altura mínima
 
             Button:
+                #background_normal: 'img/comenzar.png'  # Reemplaza con la ruta de tu imagen
                 text: "Comenzar"
-                font_size: 40
+                size_hint_y: None
                 height: 50
-                width: 200  # Ajusta según lo necesario
-                size_hint: (0.5, 0.2)
-                pos_hint: {"center_x": 0.5}
                 on_release: app.cambiar_a_juego()
 
     # Pantalla del juego
@@ -65,7 +65,7 @@ ScreenManager:
                 text: "Opción 1"
                 size_hint_y: None
                 height: 80
-                spacing: 30
+                spacing: 40
                 on_release: app.verificar_respuesta(self)
 
             Button:
@@ -73,7 +73,7 @@ ScreenManager:
                 text: "Opción 2"
                 size_hint_y: None
                 height: 80
-                spacing: 30
+                spacing: 40
                 on_release: app.verificar_respuesta(self)
 
             Button:
@@ -81,7 +81,7 @@ ScreenManager:
                 text: "Opción 3"
                 size_hint_y: None
                 height: 80
-                spacing: 30
+                spacing: 40
                 on_release: app.verificar_respuesta(self)
 
             # Otro espacio flexible para separar los botones de respuesta de los botones inferiores
@@ -102,7 +102,7 @@ ScreenManager:
                     on_release: app.mostrar_puntaje()
 
                 Button:
-                    text: "Continuar"
+                    text: "Instrucciones"
                     size_hint_y: None
                     height: 50
                     on_release: app.continuar_juego()

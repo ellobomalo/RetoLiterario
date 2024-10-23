@@ -9,39 +9,67 @@ from random import shuffle, sample
 from kivy.uix.screenmanager import ScreenManager, Screen
 import json
 from kivy.resources import resource_find
+from kivy.utils import platform
 from kivy.storage.jsonstore import JsonStore
 
-store = JsonStore('progreso.json')  # Crear o abrir progreso.json
+# Definimos la ruta del archivo progreso.json según la plataforma
+if platform == 'android':
+    from android.storage import app_storage_path
+    ruta_progreso = f"{app_storage_path()}/progreso.json"
+    store = JsonStore(ruta_progreso)
+else:
+    ruta_progreso = 'progreso.json'
+    store = JsonStore(ruta_progreso)
 
+
+    
+    
 class RetoLiterario(App):
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
         self.puntaje = 0
         self.capitulo = 1
-        self.sonido_puntaje = SoundLoader.load(resource_find('sounds/aplausos.wav'))
-
-    def cargar_progreso(self):
-        """Carga el progreso guardado, incluyendo puntaje, capítulo e índice de pregunta."""
-        if store.exists('progreso'):
-            datos = store.get('progreso')
-            self.puntaje = datos.get('puntaje', 0)
-            self.capitulo = datos.get('capitulo', 1)
-            self.indice_pregunta = datos.get('indice_pregunta', 0)
-            print(f"Progreso cargado: Puntaje={self.puntaje}, Capítulo={self.capitulo}, Índice={self.indice_pregunta}")
+        self.indice_pregunta = 0
+        # self.sonido_puntaje = SoundLoader.load(resource_find('sounds/aplausos.wav'))
+        ruta_sonido = resource_find('sounds/aplausos.wav')
+        print(f"Ruta encontrada: {ruta_sonido}")
+        if ruta_sonido:
+            self.sonido_puntaje = SoundLoader.load(ruta_sonido)
+            if not self.sonido_puntaje:
+                print("Error: No se pudo cargar el sonido.")
+            else:
+                #self.sonido_puntaje.play()
+                print("Todo bien")  
         else:
-            # Valores iniciales si no hay progreso guardado
-            self.puntaje = 0
-            self.capitulo = 1
-            self.indice_pregunta = 0
-            print("No se encontró progreso guardado, iniciando desde cero.")
+            print("Error: No se encontró la ruta del sonido.")
+
+
+
+            
+    def cargar_progreso(self):
+        """Carga el progreso guardado o inicia desde cero si no existe."""
+        try:
+            if store and store.exists('progreso'):
+                datos = store.get('progreso')
+                self.puntaje = datos.get('puntaje', 0)
+                self.capitulo = datos.get('capitulo', 1)
+                self.indice_pregunta = datos.get('indice_pregunta', 0)
+                print(f"Progreso cargado: {datos}")
+            else:
+                self.inicializar_progreso()
+        except Exception as e:
+            print(f"Error al cargar progreso: {e}")
+            self.inicializar_progreso()
+
+    def inicializar_progreso(self):
+        """Inicializa el progreso desde cero."""
+        self.puntaje = 0
+        self.capitulo = 1
+        self.indice_pregunta = 0
+        print("Progreso inicializado desde cero.")
 
     def guardar_progreso(self):
-        """Guarda el progreso actual, incluyendo puntaje, capítulo e índice de pregunta."""
-        store.put('progreso', 
-                  puntaje=self.puntaje, 
-                  capitulo=self.capitulo, 
-                  indice_pregunta=self.indice_pregunta)
-        print(f"Progreso guardado: Puntaje={self.puntaje}, Capítulo={self.capitulo}, Índice={self.indice_pregunta}")
+        store.put('progreso', puntaje=self.puntaje, capitulo=self.capitulo, indice_pregunta=self.indice_pregunta)
 
     def build(self):
         self.cargar_progreso()
@@ -85,7 +113,11 @@ class RetoLiterario(App):
             self.root.ids.btn_opcion_1.text = opciones[0]
             self.root.ids.btn_opcion_2.text = opciones[1]
             self.root.ids.btn_opcion_3.text = opciones[2]
-
+            # Reiniciar los botones a su color y tamaño iniciales
+            for btn_id in ['btn_opcion_1', 'btn_opcion_2', 'btn_opcion_3']:
+                boton = self.root.ids[btn_id]
+                boton.background_color = (1, 1, 1, 1)  # Color blanco por defecto
+                boton.size = (boton.width, boton.height)  # Restablece el tamaño original    
             self.respuesta_correcta = pregunta_actual["correcta"]
         else:
             self.mostrar_juego_terminado()
@@ -96,17 +128,17 @@ class RetoLiterario(App):
         self.cargar_pregunta()
 
     def verificar_respuesta(self, button):
-        self.desactivar_botones()
+        #self.desactivar_botones()
         if button.text == self.respuesta_correcta:
             self.puntaje += 1
             self.guardar_progreso()
             self.mostrar_mensaje_correcto(button)
 
-            if self.puntaje % 3 == 0:
+            if self.puntaje % 5 == 0:
                 self.capitulo += 1
                 self.guardar_progreso()
                 self.animar_pase_de_pagina()
-                self.reproducir_sonido_puntaje()
+                #self.reproducir_sonido_puntaje()
         else:
             self.mostrar_mensaje_erroneo(button)
    
@@ -158,7 +190,7 @@ class RetoLiterario(App):
 
         self.guardar_progreso()
         self.cargar_pregunta()
-        self.activar_botones()
+        #self.activar_botones()
 
     def mostrar_juego_terminado(self):
         popup = Popup(title='Juego Terminado',
@@ -167,14 +199,19 @@ class RetoLiterario(App):
         popup.open()
 
     def mostrar_puntaje(self):
-        popup = Popup(title='Puntaje',
+        popup = Popup(title='',
                       content=Label(text=f'Tu puntaje actual es: {self.puntaje}\n Estas en el capítulo {self.capitulo}'),
                       size_hint=(None, None), size=(300, 200))
         popup.open()
 
     def continuar_juego(self):
-        print("Continuando al siguiente nivel.")
-
+        popup = Popup(title='Instrucciones',
+                    content=Label(text=f'Tu puntaje actual es: {self.puntaje}\n'
+                    f'Estás en el capítulo {self.capitulo}\n'
+                    f'Si tienes 5 preguntas correctas \navanzas de capítulo\n'
+                    f'Si pierdes 10 veces seguidas \nretrocedes al capítulo anterior'),
+                 size_hint=(None, None), size=(300, 200))
+        popup.open()
     def salir_app(self):
         App.get_running_app().stop()
 
