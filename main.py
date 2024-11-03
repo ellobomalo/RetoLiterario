@@ -11,6 +11,11 @@ import json
 from kivy.resources import resource_find
 from kivy.utils import platform
 from kivy.storage.jsonstore import JsonStore
+from kivy.uix.boxlayout import BoxLayout
+from kivy.uix.button import Button
+from kivy.uix.image import Image
+
+
 
 # Definimos la ruta del archivo progreso.json según la plataforma
 if platform == 'android':
@@ -27,6 +32,7 @@ else:
 class RetoLiterario(App):
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
+        self.juego_reiniciado = False  # Definimos la variable aquí
         self.puntaje = 0
         self.capitulo = 1
         self.indice_pregunta = 0
@@ -42,24 +48,26 @@ class RetoLiterario(App):
                 print("Todo bien")  
         else:
             print("Error: No se encontró la ruta del sonido.")
-
-
-
             
     def cargar_progreso(self):
-        """Carga el progreso guardado o inicia desde cero si no existe."""
-        try:
-            if store and store.exists('progreso'):
-                datos = store.get('progreso')
-                self.puntaje = datos.get('puntaje', 0)
-                self.capitulo = datos.get('capitulo', 1)
-                self.indice_pregunta = datos.get('indice_pregunta', 0)
-                print(f"Progreso cargado: {datos}")
-            else:
-                self.inicializar_progreso()
-        except Exception as e:
-            print(f"Error al cargar progreso: {e}")
+        """Carga el progreso guardado o inicia desde cero si no existe o el juego fue reiniciado."""
+        if self.juego_reiniciado:
             self.inicializar_progreso()
+            self.juego_reiniciado = False
+        else:
+            try:
+                if store and store.exists('progreso'):
+                    datos = store.get('progreso')
+                    self.puntaje = datos.get('puntaje', 0)
+                    self.capitulo = datos.get('capitulo', 1)
+                    self.indice_pregunta = datos.get('indice_pregunta', 0)
+                    print(f"Progreso cargado: {datos}")
+                else:
+                    self.inicializar_progreso()
+            except Exception as e:
+                print(f"Error al cargar progreso: {e}")
+                self.inicializar_progreso()
+
 
     def inicializar_progreso(self):
         """Inicializa el progreso desde cero."""
@@ -103,7 +111,8 @@ class RetoLiterario(App):
         return preguntas
 
     def cargar_pregunta(self):
-        if self.indice_pregunta < len(self.preguntas):
+        #if self.indice_pregunta < len(self.preguntas):
+        if self.indice_pregunta < 70:
             pregunta_actual = self.preguntas[self.indice_pregunta]
             self.root.ids.pregunta_label.text = pregunta_actual["pregunta"]
 
@@ -193,19 +202,47 @@ class RetoLiterario(App):
         #self.activar_botones()
 
     def mostrar_juego_terminado(self):
-        popup = Popup(title='Juego Terminado',
-                      content=Label(text=f'¡Felicidades, has terminado el juego! \nTu puntaje final es: {self.puntaje}'),
-                      size_hint=(None, None), size=(300, 200))
+        layout = BoxLayout(orientation='vertical')
+        layout.add_widget(Label(text=f'¡Felicidades, has terminado el juego!\nPuntaje final: {self.puntaje}\nTotal de capítulos: {self.capitulo}'))
+
+        # Botones de opciones
+        boton_reiniciar = Button(text='Reiniciar Juego')
+        boton_salir = Button(text='Salir')
+        
+        # Acciones al presionar los botones
+        #boton_reiniciar.bind(on_release=lambda x: (self.inicializar_progreso(), store.delete('progreso'), setattr(self, 'juego_reiniciado', True), popup.dismiss()))
+        boton_reiniciar.bind(on_release=lambda x: (self.inicializar_progreso(), self.cargar_pregunta(), self.cambiar_a_pantalla_inicio(), popup.dismiss()))
+        boton_salir.bind(on_release=lambda x: App.get_running_app().stop())
+        boton_salir.bind(on_release=lambda x: App.get_running_app().stop())
+        
+        layout.add_widget(boton_reiniciar)
+        layout.add_widget(boton_salir)
+
+        popup = Popup(title='Juego Terminado', title_align='center', content=layout, size_hint=(None, None), size=(400, 300))
         popup.open()
+    
+    def cambiar_a_pantalla_inicio(self):
+        # Cambia a la pantalla de inicio, asumiendo que la pantalla de inicio tiene el nombre 'inicio'
+        self.root.current = 'presentacion'
+        # Luego de un pequeño tiempo de espera, vuelve a cargar la pantalla de juego
+        Clock.schedule_once(lambda dt: setattr(self.root, 'current', 'juego'), 0.2)
 
     def mostrar_puntaje(self):
-        popup = Popup(title='',
-                      content=Label(text=f'Tu puntaje actual es: {self.puntaje}\n Estas en el capítulo {self.capitulo}'),
-                      size_hint=(None, None), size=(300, 200))
+        layout = BoxLayout(orientation='vertical')
+        layout.add_widget(Label(text=f'Tu puntaje actual es: {self.puntaje}\n Estas en el capítulo {self.capitulo}'))
+
+        imagen = Image(source='img/puntaje.png')
+        layout.add_widget(imagen)
+
+        popup = Popup(title='Puntaje',
+                       content=layout,
+                       title_align='center',
+                       size_hint=(None, None), size=(300, 200))
         popup.open()
 
     def continuar_juego(self):
-        popup = Popup(title='Instrucciones',
+        popup = Popup(title='Instrucciones',title_align='center',
+                    background_color=(0.9, 0.9, 0.9, 1),  # Gris claro
                     content=Label(text=f'Tu puntaje actual es: {self.puntaje}\n'
                     f'Estás en el capítulo {self.capitulo}\n'
                     f'Si tienes 5 preguntas correctas \navanzas de capítulo\n'
