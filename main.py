@@ -10,7 +10,7 @@ from kivy.uix.screenmanager import ScreenManager, Screen
 print("Probando si este cambio se refleja.")
 
 
-from pito
+
 class RetoLiterario(App):
     def build(self):
         Builder.load_file('retoliterario.kv')
