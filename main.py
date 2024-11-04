@@ -4,7 +4,7 @@ from kivy.lang import Builder
 from kivy.animation import Animation
 from kivy.clock import Clock  # Importar Clock para manejar el retardo
 from kivy.uix.popup import Popup
-from kivy.uix.label icdmport Label
+from kivy.uix.label import Label
 from random import shuffle, sample
 from kivy.uix.screenmanager import ScreenManager, Screen
 print("Probando si este cambio se refleja.")
