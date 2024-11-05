@@ -1,0 +1,78 @@
+[
+    {
+        "titulo": "Don Quijote de la Mancha",
+        "autor": "Miguel de Cervantes"
+    },
+    {
+        "titulo": "Orgullo y Prejuicio",
+        "autor": "Jane Austen"
+    },
+    {
+        "titulo": "Cien Años de Soledad",
+        "autor": "Gabriel Garcia Márquez"
+    },
+    {
+        "titulo": "El Señor de los Anillos",
+        "autor": "J.R.R. Tolkien"
+    },
+    {
+        "titulo": "La Iliada",
+        "autor": "Homero"
+    },
+    {
+        "titulo": "La Odisea",
+        "autor": "Homero"
+    },
+    {
+        "titulo": "El Código Da Vinci",
+        "autor": "Dan Brown"
+    },
+    {
+        "titulo": "El Padrino",
+        "autor": "Mario Puzo"
+    },
+    {
+        "titulo": "1984",
+        "autor": "George Orwell"
+    },
+    {
+        "titulo": "La Sombra del Viento",
+        "autor": "Carlos Ruiz Zafón"
+    },
+    {
+        "titulo": "El Amor en los Tiempos del Cólera",
+        "autor": "Gabriel Garcia Márquez"
+    },
+    {
+        "titulo": "La Ciudad y los Perros",
+        "autor": "Mario Vargas Llosa"
+    },
+    {
+        "titulo": "El Cuaderno de Noah",
+        "autor": "Nicholas Sparks"
+    },
+    {
+        "titulo": "La Casa de los Espiritus",
+        "autor": "Isabel Allende"
+    },
+    {
+        "titulo": "El Alquimista",
+        "autor": "Paulo Coelho"
+    },
+    {
+        "titulo": "La Historia del Amor",
+        "autor": "Nicole Krauss"
+    },
+    {
+        "titulo": "El Diario de Ana Frank",
+        "autor": "Ana Frank"
+    },
+    {
+        "titulo": "La Noche del Cazador",
+        "autor": "Harper Lee"
+    },
+    {
+        "titulo": "El Principito",
+        "autor": "Antoine de Saint-Exupéry"
+    }
+]

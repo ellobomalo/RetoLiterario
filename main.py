@@ -84,11 +84,11 @@ class RetoLiterario(App):
         Builder.load_file('retoliterario.kv')
         
         try:
-            with open('libros.json', 'r', encoding='utf-8') as f:
+            with open('20MuyConocidos.json', 'r', encoding='utf-8') as f:
                 self.libros = json.load(f)
                 self.preguntas = self.generar_preguntas(self.libros)
         except Exception as e:
-            print(f"Error cargando libros.json: {e}")
+            print(f"Error cargando 20MuyConocidos.json: {e}")
             self.libros = []
 
         self.cargar_pregunta()
@@ -111,8 +111,7 @@ class RetoLiterario(App):
         return preguntas
 
     def cargar_pregunta(self):
-        #if self.indice_pregunta < len(self.preguntas):
-        if self.indice_pregunta < 70:
+        if self.indice_pregunta < len(self.preguntas):
             pregunta_actual = self.preguntas[self.indice_pregunta]
             self.root.ids.pregunta_label.text = pregunta_actual["pregunta"]
 
@@ -193,13 +192,11 @@ class RetoLiterario(App):
     def siguiente_reto(self, dt):
         self.indice_pregunta += 1
         if self.indice_pregunta >= len(self.preguntas):
-            self.indice_pregunta = 0
-            self.capitulo += 1
+            self.mostrar_juego_terminado()  # Llama directamente a mostrar_juego_terminado
+        else:
             self.guardar_progreso()
-
-        self.guardar_progreso()
-        self.cargar_pregunta()
-        #self.activar_botones()
+            self.cargar_pregunta()
+            #self.activar_botones()
 
     def mostrar_juego_terminado(self):
         layout = BoxLayout(orientation='vertical')
@@ -211,7 +208,8 @@ class RetoLiterario(App):
         
         # Acciones al presionar los botones
         #boton_reiniciar.bind(on_release=lambda x: (self.inicializar_progreso(), store.delete('progreso'), setattr(self, 'juego_reiniciado', True), popup.dismiss()))
-        boton_reiniciar.bind(on_release=lambda x: (self.inicializar_progreso(), self.cargar_pregunta(), self.cambiar_a_pantalla_inicio(), popup.dismiss()))
+        #boton_reiniciar.bind(on_release=lambda x: (self.inicializar_progreso(), self.cargar_pregunta(), self.cambiar_a_pantalla_inicio(), popup.dismiss()))
+        boton_reiniciar.bind(on_release=lambda x: (self.reiniciar_juego(), popup.dismiss()))
         boton_salir.bind(on_release=lambda x: App.get_running_app().stop())
         boton_salir.bind(on_release=lambda x: App.get_running_app().stop())
         
@@ -220,7 +218,21 @@ class RetoLiterario(App):
 
         popup = Popup(title='Juego Terminado', title_align='center', content=layout, size_hint=(None, None), size=(400, 300))
         popup.open()
-    
+
+    def actualizar_visualizacion_capitulo(self):
+        """Actualiza la visualización del capítulo en la interfaz."""
+        self.root.ids.label_capitulo.text = f'Capítulo {self.capitulo}'
+       
+    def reiniciar_juego(self):
+        """Restablece el juego al estado inicial."""
+        self.capitulo = 1
+        self.indice_pregunta = 0
+        self.puntaje = 0
+        self.guardar_progreso()  # Guarda el progreso reiniciado
+        self.cargar_pregunta()
+        self.actualizar_visualizacion_capitulo()  # Asegura que el capítulo se muestre correctamente
+        self.cambiar_a_pantalla_inicio()
+
     def cambiar_a_pantalla_inicio(self):
         # Cambia a la pantalla de inicio, asumiendo que la pantalla de inicio tiene el nombre 'inicio'
         self.root.current = 'presentacion'
