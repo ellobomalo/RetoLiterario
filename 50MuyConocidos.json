@@ -1,0 +1,118 @@
+[
+    {
+        "titulo": "Cien años de soledad",
+        "autor": "Gabriel Garcia Marquez"
+    },
+    {
+        "titulo": "El Aleph",
+        "autor": "Jorge Luis Borges"
+    },
+    {
+        "titulo": "Rayuela",
+        "autor": "Julio Cortazar"
+    },
+    {
+        "titulo": "El túnel",
+        "autor": "Ernesto Sabato"
+    },
+    {
+        "titulo": "Sobre heroes y tumbas",
+        "autor": "Ernesto Sabato"
+    },
+    {
+        "titulo": "Martín Fierro",
+        "autor": "Jose Hernandez"
+    },
+    {
+        "titulo": "Don Segundo Sombra",
+        "autor": "Ricardo Güiraldes"
+    },
+    {
+        "titulo": "Los siete locos",
+        "autor": "Roberto Arlt"
+    },
+    {
+        "titulo": "Orgullo y prejuicio",
+        "autor": "Jane Austen"
+    },
+    {
+        "titulo": "1984",
+        "autor": "George Orwell"
+    },
+    {
+        "titulo": "Moby Dick",
+        "autor": "Herman Melville"
+    },
+    {
+        "titulo": "Ulises",
+        "autor": "James Joyce"
+    },
+    {
+        "titulo": "A pesar de los diques",
+        "autor": "Rodolfo Galván"
+    },
+    {
+        "titulo": "Ficciones",
+        "autor": "Jorge Luis Borges"
+    },
+    {
+        "titulo": "La casa de los espiritus",
+        "autor": "Isabel Allende"
+    },
+    {
+        "titulo": "Cumbres borrascosas",
+        "autor": "Emily Brontë"
+    },
+    {
+        "titulo": "La Odisea",
+        "autor": "Homero"
+    },
+    {
+        "titulo": "El viejo y el mar",
+        "autor": "Ernest Hemingway"
+    },
+    {
+        "titulo": "La Ciudad y los Perros",
+        "autor": "Mario Vargas Llosa"
+    },
+    {
+        "titulo": "El Principito",
+        "autor": "Antoine de Saint-Exupéry"
+    },
+    {
+        "titulo": "La invencion de Morel",
+        "autor": "Adolfo Bioy Casares"
+    },
+    {
+        "titulo": "Los premios",
+        "autor": "Julio Cortazar"
+    },
+    {
+        "titulo": "Ensayo Sobre La Ceguera",
+        "autor": "José Saramago"
+    },
+    {
+        "titulo": "El Péndulo De Foucault",
+        "autor": "Umberto Eco"
+    },
+    {
+        "titulo": "El Diario de Ana Frank",
+        "autor": "Ana Frank"
+    },
+    {
+        "titulo": "Los detectives salvajes",
+        "autor": "Roberto Bolaño"
+    },
+    {
+        "titulo": "La casa de los espiritus",
+        "autor": "Isabel Allende"
+    },
+    {
+        "titulo": "Don Quijote de la Mancha",
+        "autor": "Miguel de Cervantes"
+    },
+    {
+        "titulo": "El Código Da Vinci",
+        "autor": "Dan Brown"
+    }
+]

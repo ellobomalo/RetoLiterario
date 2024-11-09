@@ -24,6 +24,49 @@ ScreenManager:
                 halign: 'center'
                 size_hint_y: 0.3
                 size_hint_min_y: 100  # Altura mínima
+            BoxLayout:
+                orientation: 'horizontal'
+                size_hint_y: None
+                height: 80  # Ajusta la altura según el tamaño que quieras para los botones
+                spacing: 10  # Espacio entre botones
+                Button:
+                    text: "Literatura\n General"
+                    background_normal: ''
+                    background_color: (0.3, 0.8, 0.7, 1)
+                    size_hint_x: 1
+                    border: (20, 20, 20, 20)  # Para hacer los bordes ovalados
+                    on_release: app.seleccionar_json('50MuyConocidos.json')
+                Button:
+                    text: "Literatura\n Latinoamericana"
+                    background_normal: ''
+                    background_color: (0.5, 0.3, 0.2, 1)
+                    size_hint_x: 1
+                    border: (20, 20, 20, 20)  # Para hacer los bordes ovalados
+                    on_release: app.seleccionar_json('latinoamericanos.json')
+
+                Button:
+                    text: "Premio Clarín"
+                    background_normal: ''  # Para usar el color de fondo
+                    background_color: (0.8, 0.2, 0.2, 1)  # Color de fondo (opcional)
+                    size_hint_x: 1
+                    border: (20, 20, 20, 20)  # Para hacer los bordes ovalados
+                    on_release: app.seleccionar_json('premio_clarin.json')
+
+                Button:
+                    text: "Premio Planeta"
+                    background_normal: ''
+                    background_color: (0.2, 0.6, 0.8, 1)
+                    size_hint_x: 1
+                    border: (20, 20, 20, 20)
+                    on_release: app.seleccionar_json('premio_planeta.json')
+
+                Button:
+                    text: "Premio Nobel"
+                    background_normal: ''
+                    background_color: (0.5, 0.5, 0.8, 1)
+                    size_hint_x: 1
+                    border: (20, 20, 20, 20)
+                    on_release: app.seleccionar_json('premio_nobel.json')
 
             Button:
                 #background_normal: 'img/comenzar.png'  # Reemplaza con la ruta de tu imagen
@@ -39,6 +82,9 @@ ScreenManager:
             orientation: 'vertical'
             padding: 5  # Reduce el margen
             spacing: 5  # Menor espacio entre el Label y la Imagen
+            Label:
+                id: nombre_json
+                text: '50MuyConocidos'
             Label:
                 id: label_capitulo
                 text: 'Capítulo 1'
@@ -105,7 +151,7 @@ ScreenManager:
                     text: "Instrucciones"
                     size_hint_y: None
                     height: 50
-                    on_release: app.continuar_juego()
+                    on_release: app.instrucciones()
 
                 Button:
                     text: "Salir"
