@@ -3,53 +3,62 @@
 ScreenManager:
     id: screen_manager
 
-    # Pantalla de presentación (inicio)
     Screen:
         name: 'presentacion'
         BoxLayout:
             orientation: 'vertical'
             padding: 20
-            spacing: 10  # Reduce el spacing
+            spacing: 10
+
+            Image:
+                source: 'img/libro_abierto.png'  # Asegúrate de que la ruta sea correcta
+                allow_stretch: True
+                keep_ratio: True
+                size_hint_y: 0.4  # Ajusta el tamaño de la imagen según prefieras
 
             Label:
                 text: "¡Bienvenido a\n Reto Literario!"
                 font_size: 40
                 halign: 'center'
-                size_hint_y: 0.3
-                size_hint_min_y: 100  # Altura mínima
+                size_hint_y: 0.2
+                size_hint_min_y: 100
 
             Label:
                 text: "Prepárate para un viaje \npor el mundo de los libros. \n¿Podrás identificar \na todos los autores?"
                 font_size: 35
                 halign: 'center'
-                size_hint_y: 0.3
-                size_hint_min_y: 100  # Altura mínima
-            BoxLayout:
-                orientation: 'horizontal'
-                size_hint_y: None
-                height: 80  # Ajusta la altura según el tamaño que quieras para los botones
-                spacing: 10  # Espacio entre botones
+                size_hint_y: 0.2
+                size_hint_min_y: 100
+
+            GridLayout:
+                cols: 3
+                row_force_default: True
+                row_default_height: 80
+                spacing: [10, 10]
+                padding: [10, 10]
+
                 Button:
                     text: "Literatura\n General"
                     background_normal: ''
                     background_color: (0.3, 0.8, 0.7, 1)
                     size_hint_x: 1
-                    border: (20, 20, 20, 20)  # Para hacer los bordes ovalados
+                    border: (20, 20, 20, 20)
                     on_release: app.seleccionar_json('50MuyConocidos.json')
+
                 Button:
                     text: "Literatura\n Latinoamericana"
                     background_normal: ''
                     background_color: (0.5, 0.3, 0.2, 1)
                     size_hint_x: 1
-                    border: (20, 20, 20, 20)  # Para hacer los bordes ovalados
+                    border: (20, 20, 20, 20)
                     on_release: app.seleccionar_json('latinoamericanos.json')
 
                 Button:
                     text: "Premio Clarín"
-                    background_normal: ''  # Para usar el color de fondo
-                    background_color: (0.8, 0.2, 0.2, 1)  # Color de fondo (opcional)
+                    background_normal: ''
+                    background_color: (0.8, 0.2, 0.2, 1)
                     size_hint_x: 1
-                    border: (20, 20, 20, 20)  # Para hacer los bordes ovalados
+                    border: (20, 20, 20, 20)
                     on_release: app.seleccionar_json('premio_clarin.json')
 
                 Button:
@@ -69,7 +78,6 @@ ScreenManager:
                     on_release: app.seleccionar_json('premio_nobel.json')
 
             Button:
-                #background_normal: 'img/comenzar.png'  # Reemplaza con la ruta de tu imagen
                 text: "Comenzar"
                 size_hint_y: None
                 height: 50
