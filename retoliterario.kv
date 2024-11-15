@@ -7,81 +7,69 @@ ScreenManager:
         name: 'presentacion'
         BoxLayout:
             orientation: 'vertical'
-            padding: 20
+            padding: [20, 30, 20, 30]  # Mayor espacio en la parte superior e inferior
             spacing: 10
-
-            Image:
-                source: 'img/libro_abierto.png'  # Asegúrate de que la ruta sea correcta
-                allow_stretch: True
-                keep_ratio: True
-                size_hint_y: 0.4  # Ajusta el tamaño de la imagen según prefieras
 
             Label:
                 text: "¡Bienvenido a\n Reto Literario!"
-                font_size: 40
+                font_size: '40sp'
                 halign: 'center'
-                size_hint_y: 0.2
-                size_hint_min_y: 100
+                size_hint_y: 0.15
+
+            Image:
+                source: 'img/libro_presentacion.png'
+                size_hint_y: 0.3
+                fit_mode: 'contain'
 
             Label:
-                text: "Prepárate para un viaje \npor el mundo de los libros. \n¿Podrás identificar \na todos los autores?"
-                font_size: 35
+                text: "Prepárate para un viaje \npor el mundo de los libros..."
+                font_size: '24sp'
                 halign: 'center'
                 size_hint_y: 0.2
-                size_hint_min_y: 100
 
-            GridLayout:
-                cols: 3
-                row_force_default: True
-                row_default_height: 80
-                spacing: [10, 10]
-                padding: [10, 10]
+            BoxLayout:
+                orientation: 'horizontal'
+                size_hint_y: 0.1
+                spacing: 15
+                padding: [10, 10, 10, 10]
 
+                Widget:
+                    size_hint_x: 0.2
                 Button:
                     text: "Literatura\n General"
-                    background_normal: ''
-                    background_color: (0.3, 0.8, 0.7, 1)
-                    size_hint_x: 1
-                    border: (20, 20, 20, 20)
-                    on_release: app.seleccionar_json('50MuyConocidos.json')
+                    font_size: '14sp'
+                    background_color: (0.5, 0.3, 0.2, 1)
+                    size_hint: (None, None)
+                    height: '60dp'
+                    width: '120dp'
+                    on_release: 
+                        app.seleccionar_json('MuyConocidos.json')
+                        app.cambiar_a_juego()
 
                 Button:
                     text: "Literatura\n Latinoamericana"
-                    background_normal: ''
+                    font_size: '14sp'
                     background_color: (0.5, 0.3, 0.2, 1)
-                    size_hint_x: 1
-                    border: (20, 20, 20, 20)
-                    on_release: app.seleccionar_json('latinoamericanos.json')
-
-                Button:
-                    text: "Premio Clarín"
-                    background_normal: ''
-                    background_color: (0.8, 0.2, 0.2, 1)
-                    size_hint_x: 1
-                    border: (20, 20, 20, 20)
-                    on_release: app.seleccionar_json('premio_clarin.json')
+                    size_hint: (None, None)
+                    height: '60dp'
+                    width: '120dp'
+                    on_release: 
+                        app.seleccionar_json('latinoamericanos.json')
+                        app.cambiar_a_juego()
 
                 Button:
                     text: "Premio Planeta"
-                    background_normal: ''
-                    background_color: (0.2, 0.6, 0.8, 1)
-                    size_hint_x: 1
-                    border: (20, 20, 20, 20)
-                    on_release: app.seleccionar_json('premio_planeta.json')
+                    font_size: '14sp'
+                    background_color: (0.5, 0.3, 0.2, 1)
+                    size_hint: (None, None)
+                    height: '60dp'
+                    width: '120dp'
+                    on_release: 
+                        app.seleccionar_json('premio_planeta.json')
+                        app.cambiar_a_juego()
+                Widget:
+                    size_hint_x: 0.2
 
-                Button:
-                    text: "Premio Nobel"
-                    background_normal: ''
-                    background_color: (0.5, 0.5, 0.8, 1)
-                    size_hint_x: 1
-                    border: (20, 20, 20, 20)
-                    on_release: app.seleccionar_json('premio_nobel.json')
-
-            Button:
-                text: "Comenzar"
-                size_hint_y: None
-                height: 50
-                on_release: app.cambiar_a_juego()
 
     # Pantalla del juego
     Screen:
@@ -90,30 +78,31 @@ ScreenManager:
             orientation: 'vertical'
             padding: 5  # Reduce el margen
             spacing: 5  # Menor espacio entre el Label y la Imagen
+
             Label:
                 id: nombre_json
-                text: '50MuyConocidos'
+                text: 'MuyConocidos'
+
             Label:
                 id: label_capitulo
                 text: 'Capítulo 1'
                 size_hint: (1, 0.4)
                 font_size: 40
-            # El Label de la pregunta estará cerca del tope con size_hint_y bajo
+
             Label:
                 id: pregunta_label
                 text: "Aquí irá la pregunta"
                 font_size: 40
                 halign: 'center'
-                #size_hint_y: 0.1  # Para acercarlo al tope
+
             Image:
                 id: libro_abierto
                 source: 'img/libro_abierto.png'
                 size_hint: (1, 0.4)
-            # Espacio flexible entre el Label y los botones de respuesta
-            Widget:
-                size_hint_y: 0.1  # Ajusta este valor para controlar la separación
 
-            # Botones de respuestas distribuidos uniformemente
+            Widget:
+                size_hint_y: 0.1  # Espacio flexible
+
             Button:
                 id: btn_opcion_1
                 text: "Opción 1"
@@ -138,11 +127,9 @@ ScreenManager:
                 spacing: 40
                 on_release: app.verificar_respuesta(self)
 
-            # Otro espacio flexible para separar los botones de respuesta de los botones inferiores
             Widget:
-                size_hint_y: 0.2  # Este valor controla la distancia a los botones inferiores
+                size_hint_y: 0.2  # Espacio flexible
 
-            # Aquí agregamos los botones de "Puntaje", "Continuar", y "Salir"
             BoxLayout:
                 size_hint_y: None
                 height: 60

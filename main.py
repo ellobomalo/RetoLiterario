@@ -14,6 +14,12 @@ from kivy.storage.jsonstore import JsonStore
 from kivy.uix.boxlayout import BoxLayout
 from kivy.uix.button import Button
 from kivy.uix.image import Image
+from kivy.config import Config
+# Ajusta a la resolución de tu dispositivo
+# Configura la ventana para simular la pantalla del Motorola Edge 30
+Config.set('graphics', 'width', '450')
+Config.set('graphics', 'height', '640')
+Config.set('graphics', 'resizable', False)
 
 
 # Definimos la ruta del archivo progreso.json según la plataforma
@@ -34,7 +40,8 @@ class RetoLiterario(App):
         self.errores = 0
         self.capitulo = 1
         self.indice_pregunta = 0
-        # self.sonido_puntaje = SoundLoader.load(resource_find('sounds/aplausos.wav'))
+        self.sonido_puntaje = SoundLoader.load(
+            resource_find('sounds/aplausos.wav'))
         ruta_sonido = resource_find('sounds/aplausos.wav')
         print(f"Ruta encontrada: {ruta_sonido}")
         if ruta_sonido:
@@ -84,13 +91,14 @@ class RetoLiterario(App):
         Builder.load_file('retoliterario.kv')
         # Variable para almacenar el nombre del archivo JSON seleccionado
         # Valor predeterminado por si el usuario no selecciona uno
-        self.nombre_json = '50MuyConocidos.json'
+        self.nombre_json = 'MuyConocidos.json'
         # Carga el JSON por primera vez
         self.cargar_libros()
         return self.root
 
     def seleccionar_json(self, nombre_json):
         self.nombre_json = nombre_json  # Actualiza el JSON seleccionado
+        nombre_sin_extension = self.nombre_json.split(".json")[0]
         self.cargar_libros()  # Vuelve a cargar el archivo JSON seleccionado
 
     def cargar_libros(self):
@@ -163,7 +171,7 @@ class RetoLiterario(App):
                 self.capitulo += 1
                 self.guardar_progreso()
                 self.animar_pase_de_pagina()
-                # self.reproducir_sonido_puntaje()
+                self.reproducir_sonido_puntaje()
         else:
             self.errores += 1
             self.mostrar_mensaje_erroneo(button)
@@ -217,27 +225,51 @@ class RetoLiterario(App):
             # self.activar_botones()
 
     def mostrar_juego_terminado(self):
-        layout = BoxLayout(orientation='vertical')
+        layout = BoxLayout(orientation='vertical', padding=20, spacing=10)
+
+        # Mensaje de felicitaciones
         layout.add_widget(Label(
-            text=f'¡Felicidades, has terminado el juego!\nPuntaje final: {self.puntaje}\n Total de errores: {sef.errores}\n Total de capítulos: {self.capitulo}'))
+            text=f'¡Felicidades, has terminado el juego!\nPuntaje final: {self.puntaje}\nTotal de errores: {self.errores}\nTotal de capítulos: {self.capitulo}',
+            halign='center', valign='middle'
+        ))
 
-        # Botones de opciones
-        boton_reiniciar = Button(text='Reiniciar Juego')
-        boton_salir = Button(text='Salir')
-
-        # Acciones al presionar los botones
-        # boton_reiniciar.bind(on_release=lambda x: (self.inicializar_progreso(), store.delete('progreso'), setattr(self, 'juego_reiniciado', True), popup.dismiss()))
-        # boton_reiniciar.bind(on_release=lambda x: (self.inicializar_progreso(), self.cargar_pregunta(), self.cambiar_a_pantalla_inicio(), popup.dismiss()))
+        # Botón Reiniciar Juego
+        boton_reiniciar = Button(
+            text='Reiniciar Juego',
+            size_hint_y=None,
+            height=50,
+            font_size=18,
+            background_normal='',
+            background_color=[0.5, 0.3, 0.2, 1]
+        )
         boton_reiniciar.bind(on_release=lambda x: (
             self.reiniciar_juego(), popup.dismiss()))
-        boton_salir.bind(on_release=lambda x: App.get_running_app().stop())
+
+        # Botón Salir
+        boton_salir = Button(
+            text='Salir',
+            size_hint_y=None,
+            height=50,
+            font_size=18,
+            background_normal='',
+            background_color=[0.5, 0.3, 0.2, 1]
+        )
         boton_salir.bind(on_release=lambda x: App.get_running_app().stop())
 
+        # Añadir botones al layout
         layout.add_widget(boton_reiniciar)
         layout.add_widget(boton_salir)
 
-        popup = Popup(title='Juego Terminado', title_align='center',
-                      content=layout, size_hint=(None, None), size=(400, 300))
+        # Crear el popup
+        popup = Popup(
+            title='Juego Terminado',
+            title_align='center',
+            content=layout,
+            size_hint=(None, None),
+            size=(400, 300)
+        )
+
+        # Abrir el popup
         popup.open()
 
     def actualizar_visualizacion_capitulo(self):
@@ -276,14 +308,14 @@ class RetoLiterario(App):
                       title_align='center',
                       size_hint=(None, None), size=(300, 200),
                       # Color negro con 80% de opacidad
-                      background_color=[0, 0, 0, 0.8]
+                      background_color=[0.5, 0.3, 0.2, 1]
                       )
         popup.open()
 
     def instrucciones(self):
         popup = Popup(title='Instrucciones', title_align='center',
                       # Color negro con 80% de opacidad
-                      background_color=(0, 0, 0, 0.8),
+                      background_color=[0.5, 0.3, 0.2, 1],
                       content=Label(text=f'Tu puntaje actual es: {self.puntaje}\n'
                                     f'Total de errores: {self.errores}\n'
                                     f'Estás en el capítulo {self.capitulo}\n'
@@ -294,6 +326,7 @@ class RetoLiterario(App):
         popup.open()
 
     def salir_app(self):
+        self.juego_reiniciado = False
         App.get_running_app().stop()
 
 
