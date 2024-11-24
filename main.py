@@ -14,12 +14,6 @@ from kivy.storage.jsonstore import JsonStore
 from kivy.uix.boxlayout import BoxLayout
 from kivy.uix.button import Button
 from kivy.uix.image import Image
-from kivy.config import Config
-# Ajusta a la resolución de tu dispositivo
-# Configura la ventana para simular la pantalla del Motorola Edge 30
-Config.set('graphics', 'width', '450')
-Config.set('graphics', 'height', '640')
-Config.set('graphics', 'resizable', False)
 
 
 # Definimos la ruta del archivo progreso.json según la plataforma
@@ -36,43 +30,84 @@ class RetoLiterario(App):
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
         self.juego_reiniciado = False  # Definimos la variable aquí
+        self.preguntas = []  # Inicializar como lista vacía
         self.puntaje = 0
         self.errores = 0
         self.capitulo = 1
         self.indice_pregunta = 0
-        self.sonido_puntaje = SoundLoader.load(
-            resource_find('sounds/aplausos.wav'))
-        ruta_sonido = resource_find('sounds/aplausos.wav')
-        print(f"Ruta encontrada: {ruta_sonido}")
-        if ruta_sonido:
-            self.sonido_puntaje = SoundLoader.load(ruta_sonido)
+        self.continuar = 0
+        self.nombre_coleccion = ""  # Inicializamos como cadena vacía
+
+        # Cargamos el sonido de puntaje
+        ruta_sonido_puntaje = resource_find('sounds/aplausos.wav')
+        if ruta_sonido_puntaje:
+            self.sonido_puntaje = SoundLoader.load(ruta_sonido_puntaje)
             if not self.sonido_puntaje:
-                print("Error: No se pudo cargar el sonido.")
-            else:
-                # self.sonido_puntaje.play()
-                print("Todo bien")
+                print("Error: No se pudo cargar el sonido aplausos.wav.")
         else:
-            print("Error: No se encontró la ruta del sonido.")
+            self.sonido_puntaje = None
+            print("Error: No se encontró la ruta del sonido aplausos.wav.")
+
+        # Cargamos los sonidos correcto e incorrecto
+        self.sonido_correcto = SoundLoader.load(
+            resource_find('sounds/bien.wav'))
+        if not self.sonido_correcto:
+            print("Error: No se pudo cargar el sonido bien.wav.")
+
+        self.sonido_incorrecto = SoundLoader.load(
+            resource_find('sounds/mal.wav'))
+        if not self.sonido_incorrecto:
+            print("Error: No se pudo cargar el sonido mal.wav.")
+
+    def build(self):
+        print("Build: Inicializando aplicación...")
+        # self.cargar_progreso()
+        Builder.load_file('retoliterario.kv')
+        # Variable para almacenar el nombre del archivo JSON seleccionado
+        # Valor predeterminado por si el usuario no selecciona uno
+        # self.nombre_json = 'MuyConocidos.json'
+        # Carga el JSON por primera vez
+        # self.cargar_libros()
+        return self.root
+
+    def reproducir_sonido_correcto(self):
+        if self.sonido_correcto:
+            self.sonido_correcto.play()
+        else:
+            sprint("Error: Sonido correcto no cargado.")
+
+    def reproducir_sonido_incorrecto(self):
+        if self.sonido_incorrecto:
+            self.sonido_incorrecto.play()
+        else:
+            print("Error: Sonido incorrecto no cargado.")
 
     def cargar_progreso(self):
-        """Carga el progreso guardado o inicia desde cero si no existe o el juego fue reiniciado."""
+        # Clave específica por colección
+        clave_progreso = f'progreso_{self.nombre_coleccion}'
         if self.juego_reiniciado:
-            self.inicializar_progreso()
+            self.inicializar_progreso()  # Reinicia todo el progreso
             self.juego_reiniciado = False
         else:
             try:
-                if store and store.exists('progreso'):
-                    datos = store.get('progreso')
+                # Verifica si hay progreso guardado
+                if store and store.exists(clave_progreso):
+                    datos = store.get(clave_progreso)
                     self.puntaje = datos.get('puntaje', 0)
                     self.errores = datos.get('errores', 0)
                     self.capitulo = datos.get('capitulo', 1)
                     self.indice_pregunta = datos.get('indice_pregunta', 0)
-                    print(f"Progreso cargado: {datos}")
+                    self.continuar = datos.get('continuar', 0)
+                    print(
+                        f"Progreso cargado para la colección {self.nombre_coleccion}: {datos}"
+                    )
                 else:
                     self.inicializar_progreso()
             except Exception as e:
                 print(f"Error al cargar progreso: {e}")
                 self.inicializar_progreso()
+
+            self.cargar_pregunta()  # Actualiza la interfaz con la pregunta actual
 
     def inicializar_progreso(self):
         """Inicializa el progreso desde cero."""
@@ -80,38 +115,86 @@ class RetoLiterario(App):
         self.errores = 0
         self.capitulo = 1
         self.indice_pregunta = 0
+        self.continuar = 0
         print("Progreso inicializado desde cero.")
 
     def guardar_progreso(self):
-        store.put('progreso', puntaje=self.puntaje, errores=self.errores,
-                  capitulo=self.capitulo, indice_pregunta=self.indice_pregunta)
-
-    def build(self):
-        self.cargar_progreso()
-        Builder.load_file('retoliterario.kv')
-        # Variable para almacenar el nombre del archivo JSON seleccionado
-        # Valor predeterminado por si el usuario no selecciona uno
-        self.nombre_json = 'MuyConocidos.json'
-        # Carga el JSON por primera vez
-        self.cargar_libros()
-        return self.root
+        # Clave específica por colección
+        clave_progreso = f'progreso_{self.nombre_coleccion}'
+        store.put(
+            clave_progreso,
+            puntaje=self.puntaje,
+            errores=self.errores,
+            capitulo=self.capitulo,
+            indice_pregunta=self.indice_pregunta,
+            continuar=self.continuar,
+            coleccion=self.nombre_coleccion
+        )  # Guarda el nombre de la colección actual
+        print(f"Progreso guardado para la colección {self.nombre_coleccion}")
 
     def seleccionar_json(self, nombre_json):
-        self.nombre_json = nombre_json  # Actualiza el JSON seleccionado
-        nombre_sin_extension = self.nombre_json.split(".json")[0]
-        self.cargar_libros()  # Vuelve a cargar el archivo JSON seleccionado
+        """
+        Actualiza la colección JSON seleccionada por el usuario y gestiona el progreso.
+        Si existe progreso guardado para la colección, se carga automáticamente.
+        """
+        # Actualiza los atributos relacionados con la colección
+        self.nombre_json = nombre_json
+        self.nombre_coleccion = nombre_json.replace(".json", "")
+        print(f"Seleccionada la colección: {self.nombre_coleccion}")
+
+        # Carga las preguntas desde el archivo JSON
+        self.cargar_libros()
+
+        # Genera la clave específica para la colección
+        clave_progreso = f'progreso_{self.nombre_coleccion}'
+
+        # Verifica si existe progreso guardado para la colección seleccionada
+        if store.exists(clave_progreso):
+            progreso = store.get(clave_progreso)
+            self.puntaje = progreso.get('puntaje', 0)
+            self.errores = progreso.get('errores', 0)
+            self.capitulo = progreso.get('capitulo', 1)
+            self.indice_pregunta = progreso.get('indice_pregunta', 0)
+            self.continuar = progreso.get('continuar', 0)
+            print(f"Progreso cargado: {progreso}")
+        else:
+            # Si no hay progreso guardado, inicializa los valores
+            self.inicializar_progreso()
+            print("No se encontró progreso guardado. Inicializando desde cero.")
+
+        # Actualiza la interfaz del juego y muestra la pregunta correspondiente
+        self.actualizar_progreso()
+        self.cargar_pregunta()
 
     def cargar_libros(self):
         try:
+            print(f"Cargando libros desde {self.nombre_json}")
             with open(self.nombre_json, 'r', encoding='utf-8') as f:
                 self.libros = json.load(f)
                 self.preguntas = self.generar_preguntas(self.libros)
-        except Exception as e:
-            print(f"Error cargando {self.nombre_json}: {e}")
-            self.libros = []
+                self.total_preguntas = len(self.preguntas)
+                print(f"Total de preguntas generadas: {self.total_preguntas}")
+                print(f"Que dice la colección: {self.nombre_json}")
 
-        self.cargar_pregunta()
-        # return self.root
+                # Actualizar el progreso en la interfaz
+                self.actualizar_progreso()
+
+                print(
+                    f"Esto muestra el juego: {self.nombre_coleccion} ({self.continuar}/{self.total_preguntas})"
+                )
+
+            # Verifica si hay preguntas cargadas
+            self.cargar_pregunta()
+        except FileNotFoundError:
+            print(f"El archivo {self.nombre_json} no fue encontrado.")
+        except json.JSONDecodeError:
+            print(f"El archivo {self.nombre_json} no contiene un JSON válido.")
+        except Exception as e:
+            print(f"Error al cargar los libros: {e}")
+
+    def actualizar_progreso(self):
+        # Actualiza el Label con el progreso actual
+        self.root.ids.nombre_json.text = f'{self.nombre_coleccion} ({self.continuar}/{self.total_preguntas})'
 
     def generar_preguntas(self, libros):
         preguntas = []
@@ -131,6 +214,8 @@ class RetoLiterario(App):
         return preguntas
 
     def cargar_pregunta(self):
+        print(f"Indice actual: {self.indice_pregunta}")
+        print(f"Total preguntas disponibles: {len(self.preguntas)}")
         if self.indice_pregunta < len(self.preguntas):
             pregunta_actual = self.preguntas[self.indice_pregunta]
             self.root.ids.pregunta_label.text = pregunta_actual["pregunta"]
@@ -156,13 +241,14 @@ class RetoLiterario(App):
         self.root.current = 'juego'
         self.root.ids.label_capitulo.text = f'Capítulo {self.capitulo}'
         # Elimina la extensión .json del nombre
-        nombre_sin_extension = self.nombre_json.split(".json")[0]
-        self.root.ids.nombre_json.text = f"Preguntas: {nombre_sin_extension}"
+        # self.nombre_coleccion = self.nombre_json.split(".json")[0]
+        # self.root.ids.nombre_json.text = f"Preguntas: {nombre_sin_extension}"
         self.cargar_pregunta()
 
     def verificar_respuesta(self, button):
         # self.desactivar_botones()
         if button.text == self.respuesta_correcta:
+            self.sonido_correcto.play()
             self.puntaje += 1
             self.guardar_progreso()
             self.mostrar_mensaje_correcto(button)
@@ -171,8 +257,8 @@ class RetoLiterario(App):
                 self.capitulo += 1
                 self.guardar_progreso()
                 self.animar_pase_de_pagina()
-                self.reproducir_sonido_puntaje()
         else:
+            self.sonido_incorrecto.play()
             self.errores += 1
             self.mostrar_mensaje_erroneo(button)
 
@@ -198,8 +284,11 @@ class RetoLiterario(App):
         self.root.ids.label_capitulo.text = f'Capítulo {self.capitulo}'
 
     def mostrar_mensaje_correcto(self, button):
-        anim = Animation(size=(button.width * 1.2, button.height * 1.2), duration=0.2) + \
-            Animation(size=(button.width, button.height), duration=0.2)
+        anim = Animation(size=(button.width * 1.2,
+                               button.height * 1.2),
+                         duration=0.2) + Animation(size=(button.width,
+                                                         button.height),
+                                                   duration=0.2)
         anim.start(button)
         button.background_color = (0, 1, 0, 1)
         button.text = 'Correcto ✅'
@@ -217,21 +306,26 @@ class RetoLiterario(App):
 
     def siguiente_reto(self, dt):
         self.indice_pregunta += 1
+        self.continuar += 1
         if self.indice_pregunta >= len(self.preguntas):
+            self.reproducir_sonido_puntaje()
             self.mostrar_juego_terminado()  # Llama directamente a mostrar_juego_terminado
         else:
             self.guardar_progreso()
+            self.actualizar_progreso()  # Sin pasar argumentos
             self.cargar_pregunta()
-            # self.activar_botones()
 
     def mostrar_juego_terminado(self):
+        print("Se llamó a mostrar_juego_terminado. Verificando estado...")
         layout = BoxLayout(orientation='vertical', padding=20, spacing=10)
+        background_color = [1, 1, 1, 1]
 
         # Mensaje de felicitaciones
-        layout.add_widget(Label(
-            text=f'¡Felicidades, has terminado el juego!\nPuntaje final: {self.puntaje}\nTotal de errores: {self.errores}\nTotal de capítulos: {self.capitulo}',
-            halign='center', valign='middle'
-        ))
+        layout.add_widget(
+            Label(
+                text=f'¡Felicidades, has terminado el juego!\nPuntaje final: {self.puntaje}\nTotal de errores: {self.errores}\nTotal de capítulos: {self.capitulo}',
+                halign='center',
+                valign='middle'))
 
         # Botón Reiniciar Juego
         boton_reiniciar = Button(
@@ -254,7 +348,8 @@ class RetoLiterario(App):
             background_normal='',
             background_color=[0.5, 0.3, 0.2, 1]
         )
-        boton_salir.bind(on_release=lambda x: App.get_running_app().stop())
+        boton_salir.bind(on_release=lambda x: (
+            self.reiniciar_juego(), App.get_running_app().stop()))
 
         # Añadir botones al layout
         layout.add_widget(boton_reiniciar)
@@ -280,49 +375,75 @@ class RetoLiterario(App):
         """Restablece el juego al estado inicial."""
         self.capitulo = 1
         self.indice_pregunta = 0
+        self.continuar = 0
         self.puntaje = 0
         self.errores = 0
         self.guardar_progreso()  # Guarda el progreso reiniciado
-        self.cargar_pregunta()
+        # self.cargar_pregunta()
         # Asegura que el capítulo se muestre correctamente
-        self.actualizar_visualizacion_capitulo()
+        # self.actualizar_visualizacion_capitulo()
         self.cambiar_a_pantalla_inicio()
 
     def cambiar_a_pantalla_inicio(self):
-        # Cambia a la pantalla de inicio, asumiendo que la pantalla de inicio tiene el nombre 'inicio'
+        # Cambia a la pantalla de inicio, asumiendo que la pantalla de inicio
+        # tiene el nombre 'inicio'
         self.root.current = 'presentacion'
-        # Luego de un pequeño tiempo de espera, vuelve a cargar la pantalla de juego
+        # Luego de un pequeño tiempo de espera, vuelve a cargar la pantalla de
+        # juego
         Clock.schedule_once(lambda dt: setattr(
-            self.root, 'current', 'juego'), 0.2)
+            self.root, 'current', 'presentacion'), 0.2)
 
     def mostrar_puntaje(self):
-        layout = BoxLayout(orientation='vertical')
-        layout.add_widget(Label(
-            text=f'Tu puntaje actual es: {self.puntaje}\n Total de errores: {self.errores}\n Estas en el capítulo {self.capitulo}'))
+        layout = BoxLayout(orientation='vertical', padding=10, spacing=10)
 
-        imagen = Image(source='img/puntaje.png')
-        layout.add_widget(imagen)
+        # Label con texto negro
+        label = Label(
+            text=f'Tu puntaje actual es: {self.puntaje}\nTotal de errores: {self.errores}\nEstás en el capítulo {self.capitulo}',
+            color=(0, 0, 0, 1),  # Letras negras
+            halign='center',
+            valign='middle'
+        )
+        # Ajusta texto para que se alinee bien
+        label.bind(size=label.setter('text_size'))
+        layout.add_widget(label)
 
-        popup = Popup(title='Puntaje',
-                      content=layout,
-                      title_align='center',
-                      size_hint=(None, None), size=(300, 200),
-                      # Color negro con 80% de opacidad
-                      background_color=[0.5, 0.3, 0.2, 1]
-                      )
+        # Popup con fondo blanco
+        popup = Popup(
+            title='Puntaje',
+            content=layout,
+            title_align='center',
+            size_hint=(None, None),
+            size=(300, 200),
+            background='atlas://data/images/defaulttheme/button',  # Fondo blanco del popup
+            separator_color=(0, 0, 0, 1),  # Línea del título negra
+        )
         popup.open()
 
     def instrucciones(self):
-        popup = Popup(title='Instrucciones', title_align='center',
-                      # Color negro con 80% de opacidad
-                      background_color=[0.5, 0.3, 0.2, 1],
-                      content=Label(text=f'Tu puntaje actual es: {self.puntaje}\n'
-                                    f'Total de errores: {self.errores}\n'
-                                    f'Estás en el capítulo {self.capitulo}\n'
-                                    f'Si tienes 5 preguntas correctas \navanzas de capítulo\n'
-                                    f'Si pierdes 10 veces seguidas \nretrocedes al capítulo anterior'),
-                      size_hint=(None, None), size=(300, 200),
-                      )
+        # Contenido del popup con estilo
+        label = Label(
+            text=f'Tu puntaje actual es: {self.puntaje}\n'
+            f'Total de errores: {self.errores}\n'
+            f'Estás en el capítulo {self.capitulo}\n\n'
+            f'Si tienes 5 preguntas correctas \navanzas de capítulo\n'
+            f'Si pierdes 10 veces seguidas \nretrocedes al capítulo anterior',
+            color=(0, 0, 0, 1),  # Letras negras
+            halign='center',
+            valign='middle',
+        )
+        # Ajustar texto para alinear correctamente
+        label.bind(size=label.setter('text_size'))
+
+        # Popup con estilo
+        popup = Popup(
+            title='Instrucciones',
+            title_align='center',
+            content=label,
+            size_hint=(None, None),
+            size=(300, 250),
+            background='atlas://data/images/defaulttheme/button',  # Fondo blanco
+            separator_color=(0, 0, 0, 1),  # Línea del título negra
+        )
         popup.open()
 
     def salir_app(self):

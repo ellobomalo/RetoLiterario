@@ -22,10 +22,11 @@ ScreenManager:
                 fit_mode: 'contain'
 
             Label:
-                text: "Prepárate para un viaje \npor el mundo de los libros..."
-                font_size: '24sp'
+                text: "[size=24sp]Prepárate para un viaje \npor el mundo de los libros...[/size]\n[size=14sp]¿Podrás identificar \na todos los autores?[/size]"
+                markup: True
                 halign: 'center'
-                size_hint_y: 0.2
+                size_hint_y: None
+                height: self.texture_size[1] + 20  # Ajustar la altura al contenido
 
             BoxLayout:
                 orientation: 'horizontal'
@@ -44,7 +45,7 @@ ScreenManager:
                     width: '120dp'
                     on_release: 
                         app.seleccionar_json('MuyConocidos.json')
-                        app.cambiar_a_juego()
+                        app.cambiar_a_juego()    
 
                 Button:
                     text: "Literatura\n Latinoamericana"
@@ -58,14 +59,14 @@ ScreenManager:
                         app.cambiar_a_juego()
 
                 Button:
-                    text: "Premio Planeta"
+                    text: "Editorial Planeta"
                     font_size: '14sp'
                     background_color: (0.5, 0.3, 0.2, 1)
                     size_hint: (None, None)
                     height: '60dp'
                     width: '120dp'
                     on_release: 
-                        app.seleccionar_json('premio_planeta.json')
+                        app.seleccionar_json('planeta.json')
                         app.cambiar_a_juego()
                 Widget:
                     size_hint_x: 0.2
@@ -81,7 +82,9 @@ ScreenManager:
 
             Label:
                 id: nombre_json
-                text: 'MuyConocidos'
+                text: "nombre de coleccion"
+                font_size: '18sp'
+                halign: 'center'
 
             Label:
                 id: label_capitulo
