@@ -1,5 +1,4 @@
 #:kivy 2.0.0
-
 ScreenManager:
     id: screen_manager
 
@@ -7,7 +6,7 @@ ScreenManager:
         name: 'presentacion'
         BoxLayout:
             orientation: 'vertical'
-            padding: [20, 30, 20, 30]  # Mayor espacio en la parte superior e inferior
+            padding: [20, 30, 20, 30]
             spacing: 10
 
             Label:
@@ -26,7 +25,7 @@ ScreenManager:
                 markup: True
                 halign: 'center'
                 size_hint_y: None
-                height: self.texture_size[1] + 20  # Ajustar la altura al contenido
+                height: self.texture_size[1] + 20
 
             BoxLayout:
                 orientation: 'horizontal'
@@ -36,15 +35,16 @@ ScreenManager:
 
                 Widget:
                     size_hint_x: 0.2
+
                 Button:
-                    text: "Literatura\n General"
+                    text: "Literatura\n Universal"
                     font_size: '14sp'
                     background_color: (0.5, 0.3, 0.2, 1)
                     size_hint: (None, None)
                     height: '60dp'
                     width: '120dp'
                     on_release: 
-                        app.seleccionar_json('MuyConocidos.json')
+                        app.seleccionar_json('Literatura_universal.json')
                         app.cambiar_a_juego()    
 
                 Button:
@@ -55,7 +55,7 @@ ScreenManager:
                     height: '60dp'
                     width: '120dp'
                     on_release: 
-                        app.seleccionar_json('latinoamericanos.json')
+                        app.seleccionar_json('Latinoamericana.json')
                         app.cambiar_a_juego()
 
                 Button:
@@ -66,93 +66,114 @@ ScreenManager:
                     height: '60dp'
                     width: '120dp'
                     on_release: 
-                        app.seleccionar_json('planeta.json')
+                        app.seleccionar_json('Planeta.json')
                         app.cambiar_a_juego()
+
                 Widget:
                     size_hint_x: 0.2
 
-
-    # Pantalla del juego
     Screen:
         name: 'juego'
         BoxLayout:
             orientation: 'vertical'
-            padding: 5  # Reduce el margen
-            spacing: 5  # Menor espacio entre el Label y la Imagen
+            padding: [20, 30, 20, 30]
+            spacing: 10
 
             Label:
                 id: nombre_json
                 text: "nombre de coleccion"
                 font_size: '18sp'
                 halign: 'center'
+                size_hint_y: 0.1
 
             Label:
                 id: label_capitulo
                 text: 'Capítulo 1'
-                size_hint: (1, 0.4)
-                font_size: 40
-
-            Label:
-                id: pregunta_label
-                text: "Aquí irá la pregunta"
-                font_size: 40
+                font_size: '24sp'
                 halign: 'center'
+                size_hint_y: None
+                height: '40dp'
 
             Image:
                 id: libro_abierto
                 source: 'img/libro_abierto.png'
-                size_hint: (1, 0.4)
+                size_hint_y: 0.3
+                allow_stretch: True
+                keep_ratio: True
 
-            Widget:
-                size_hint_y: 0.1  # Espacio flexible
-
-            Button:
-                id: btn_opcion_1
-                text: "Opción 1"
+            Label:
+                id: pregunta_label
+                text: "Aquí irá la pregunta"
+                font_size: '24sp'
+                halign: 'center'
                 size_hint_y: None
-                height: 80
-                spacing: 40
-                on_release: app.verificar_respuesta(self)
-
-            Button:
-                id: btn_opcion_2
-                text: "Opción 2"
-                size_hint_y: None
-                height: 80
-                spacing: 40
-                on_release: app.verificar_respuesta(self)
-
-            Button:
-                id: btn_opcion_3
-                text: "Opción 3"
-                size_hint_y: None
-                height: 80
-                spacing: 40
-                on_release: app.verificar_respuesta(self)
-
-            Widget:
-                size_hint_y: 0.2  # Espacio flexible
+                height: '60dp'
 
             BoxLayout:
-                size_hint_y: None
-                height: 60
+                orientation: 'vertical'
                 spacing: 10
                 padding: [10, 10]
 
                 Button:
-                    text: "Puntaje"
+                    id: btn_opcion_1
+                    text: "Opción 1"
+                    font_size: '18sp'
                     size_hint_y: None
-                    height: 50
+                    height: '50dp'
+                    on_release: app.verificar_respuesta(self)
+
+                Button:
+                    id: btn_opcion_2
+                    text: "Opción 2"
+                    font_size: '18sp'
+                    size_hint_y: None
+                    height: '50dp'
+                    on_release: app.verificar_respuesta(self)
+
+                Button:
+                    id: btn_opcion_3
+                    text: "Opción 3"
+                    font_size: '18sp'
+                    size_hint_y: None
+                    height: '50dp'
+                    on_release: app.verificar_respuesta(self)
+
+            BoxLayout:
+                orientation: 'horizontal'
+                size_hint_y: None
+                height: '60dp'
+                spacing: 15
+                padding: [10, 10]
+
+                Widget:
+                    size_hint_x: 0.2
+
+                Button:
+                    text: "Puntaje"
+                    font_size: '14sp'
+                    background_color: (0.5, 0.3, 0.2, 1)
+                    size_hint: (None, None)
+                    height: '60dp'
+                    width: '120dp'
                     on_release: app.mostrar_puntaje()
 
                 Button:
                     text: "Instrucciones"
-                    size_hint_y: None
-                    height: 50
+                    font_size: '14sp'
+                    background_color: (0.5, 0.3, 0.2, 1)
+                    size_hint: (None, None)
+                    height: '60dp'
+                    width: '120dp'
                     on_release: app.instrucciones()
 
                 Button:
                     text: "Salir"
-                    size_hint_y: None
-                    height: 50
+                    font_size: '14sp'
+                    background_color: (0.5, 0.3, 0.2, 1)
+                    size_hint: (None, None)
+                    height: '60dp'
+                    width: '120dp'
                     on_release: app.salir_app()
+
+                Widget:
+                    size_hint_x: 0.2

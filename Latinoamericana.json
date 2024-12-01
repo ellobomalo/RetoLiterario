@@ -4,18 +4,6 @@
         "autor": "Juan Rulfo"
     },
     {
-        "titulo": "El amor en los tiempos del cólera",
-        "autor": "Gabriel García Márquez"
-    },
-    {
-        "titulo": "La ciudad y los perros",
-        "autor": "Mario Vargas Llosa"
-    },
-    {
-        "titulo": "Sobre héroes y tumbas",
-        "autor": "Ernesto Sabato"
-    },
-    {
         "titulo": "La región más transparente",
         "autor": "Carlos Fuentes"
     },
@@ -42,14 +30,6 @@
     {
         "titulo": "La sombra del caudillo",
         "autor": "Martín Luis Guzmán"
-    },
-    {
-        "titulo": "El Aleph",
-        "autor": "Jorge Luis Borges"
-    },
-    {
-        "titulo": "Ficciones",
-        "autor": "Jorge Luis Borges"
     },
     {
         "titulo": "El beso de la mujer araña",
@@ -96,20 +76,12 @@
         "autor": "José Eustasio Rivera"
     },
     {
-        "titulo": "Ensayo sobre la ceguera",
-        "autor": "José Saramago"
-    },
-    {
         "titulo": "El jardín de al lado",
         "autor": "José Donoso"
     },
     {
         "titulo": "Para esta noche",
         "autor": "Juan Carlos Onetti"
-    },
-    {
-        "titulo": "Al filo del agua",
-        "autor": "Agustín Yáñez"
     },
     {
         "titulo": "Los ríos profundos",
@@ -122,10 +94,6 @@
     {
         "titulo": "Yo el Supremo",
         "autor": "Augusto Roa Bastos"
-    },
-    {
-        "titulo": "Don Segundo Sombra",
-        "autor": "Ricardo Güiraldes"
     },
     {
         "titulo": "La tierra más ajena",
@@ -142,10 +110,6 @@
     {
         "titulo": "Amalia",
         "autor": "José Mármol"
-    },
-    {
-        "titulo": "La invención de Morel",
-        "autor": "Adolfo Bioy Casares"
     },
     {
         "titulo": "El siglo de las luces",

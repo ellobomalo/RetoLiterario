@@ -13,7 +13,7 @@ source.dir = .
 
 # (list) Source files to include (let empty to include all the files)
 source.include_exts = py,png,jpg,kv,atlas,json,wav,mp3  # Añadimos wav y mp3
-source.include_files = MuyConocidos.json, latinoamericanos.json,literatura_universal.json, premio_nobel.json, premio_planeta.json, # Si tienes más archivos específicos, inclúyelos aquí
+source.include_files = Literatura_universal.json, Latinoamericana.json, Planeta.json, # Si tienes más archivos específicos, inclúyelos aquí
 source.include_dirs = sounds
 
 # (list) Permissions
@@ -22,7 +22,7 @@ android.permissions = AUDIO, WRITE_INTERNAL_STORAGE, WRITE_EXTERNAL_STORAGE, REA
 
 
 # (str) Application versioning
-version = 3
+version = 3.1
 
 # (list) Application requirements
 requirements = python3,kivy
@@ -30,8 +30,8 @@ requirements = python3,kivy
 # (list) Supported orientations
 orientation = portrait
 
-# (bool) Indicate if the application should be fullscreen or not
-fullscreen = 0
+# (bool) Es 1 para no mostrar la hora ni el menu de abajo con 0 se muestra
+fullscreen = 1
 
 # (list) The Android architectures to build for
 android.archs = arm64-v8a, armeabi-v7a
