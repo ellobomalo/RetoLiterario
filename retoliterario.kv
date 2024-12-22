@@ -59,14 +59,14 @@ ScreenManager:
                         app.cambiar_a_juego()
 
                 Button:
-                    text: "Editorial Planeta"
+                    text: "Literatura\n argentinaa"
                     font_size: '14sp'
                     background_color: (0.5, 0.3, 0.2, 1)
                     size_hint: (None, None)
                     height: '60dp'
                     width: '120dp'
                     on_release: 
-                        app.seleccionar_json('Planeta.json')
+                        app.seleccionar_json('Literatura_argentina.json')
                         app.cambiar_a_juego()
 
                 Widget:
@@ -86,21 +86,62 @@ ScreenManager:
                 halign: 'center'
                 size_hint_y: 0.1
 
-            Label:
-                id: label_capitulo
-                text: 'Capítulo 1'
-                font_size: '24sp'
-                halign: 'center'
+            # Tomos (Texto y Gráficos)
+            BoxLayout:
+                orientation: 'vertical'
                 size_hint_y: None
-                height: '40dp'
+                height: '80dp'  # Ajusta el tamaño según sea necesario
+                spacing: 5
+
+                Label:
+                    text: "Tomos"
+                    font_size: '16sp'
+                    halign: 'center'
+                    size_hint_y: None
+                    height: '20dp'  # Espacio reservado para el texto
+
+                BoxLayout:
+                    orientation: 'horizontal'
+                    size_hint_y: None
+                    height: '40dp'
+                    spacing: 2  # Espaciado entre tomos
+                    
+                    Widget:
+                        id: espaciador_izquierdo
+                        size_hint_x: None  # Inicialmente sin espacio
+                        size_hint_x: 0.5  # Inicialmente centrado
+
+                    Image:
+                        id: tomo_1
+                        source: 'img/tomo.png'
+                        opacity: 1  # Visible al inicio
+                    Image:
+                        id: tomo_2
+                        source: 'img/tomo.png'
+                        opacity: 1
+                    Image:
+                        id: tomo_3
+                        source: 'img/tomo.png'
+                        opacity: 1
+                    Image:
+                        id: tomo_4
+                        source: 'img/tomo.png'
+                        opacity: 1
+                    Image:
+                        id: tomo_5
+                        source: 'img/tomo.png'
+                        opacity: 1
+                        
+                    Widget:
+                        id: espaciador_derecho
+                        size_hint_x: None  # Inicialmente sin espacio 
+                        #size_hint_x: 0.5  # Inicialmente centrado
 
             Image:
                 id: libro_abierto
                 source: 'img/libro_abierto.png'
                 size_hint_y: 0.3
-                allow_stretch: True
-                keep_ratio: True
-
+                size_mode: "contain"  # Mantiene la relación de aspecto dentro del tamaño especificado
             Label:
                 id: pregunta_label
                 text: "Aquí irá la pregunta"

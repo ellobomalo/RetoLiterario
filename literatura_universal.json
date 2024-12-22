@@ -40,14 +40,6 @@
         "autor": "George Orwell"
     },
     {
-        "titulo": "Moby Dick",
-        "autor": "Herman Melville"
-    },
-    {
-        "titulo": "Ulises",
-        "autor": "James Joyce"
-    },
-    {
         "titulo": "A pesar de los diques",
         "autor": "Rodolfo Galván"
     },
@@ -55,10 +47,7 @@
         "titulo": "Ficciones",
         "autor": "Jorge Luis Borges"
     },
-    {
-        "titulo": "Cumbres borrascosas",
-        "autor": "Emily Brontë"
-    },
+
     {
         "titulo": "La Odisea",
         "autor": "Homero"
@@ -76,10 +65,6 @@
         "autor": "Antoine de Saint-Exupéry"
     },
     {
-        "titulo": "La invencion de Morel",
-        "autor": "Adolfo Bioy Casares"
-    },
-    {
         "titulo": "Los premios",
         "autor": "Julio Cortazar"
     },
@@ -88,27 +73,12 @@
         "autor": "José Saramago"
     },
     {
-        "titulo": "El Péndulo De Foucault",
-        "autor": "Umberto Eco"
-    },
-    {
-        "titulo": "El Diario de Ana Frank",
-        "autor": "Ana Frank"
-    },
-    {
-        "titulo": "Los detectives salvajes",
-        "autor": "Roberto Bolaño"
-    },
-    {
         "titulo": "La casa de los espiritus",
         "autor": "Isabel Allende"
     },
     {
         "titulo": "Don Quijote de la Mancha",
         "autor": "Miguel de Cervantes"
-    },
-    {
-        "titulo": "El Código Da Vinci",
-        "autor": "Dan Brown"
     }
+
 ]

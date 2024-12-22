@@ -11,6 +11,11 @@ package.domain = org.test
 # (str) Source code where the main.py live
 source.dir = .
 
+presplash.filename = img/splash_screen.png
+
+icon.filename = img/icono_app.png
+
+
 # (list) Source files to include (let empty to include all the files)
 source.include_exts = py,png,jpg,kv,atlas,json,wav,mp3  # Añadimos wav y mp3
 source.include_files = Literatura_universal.json, Latinoamericana.json, Planeta.json, # Si tienes más archivos específicos, inclúyelos aquí
