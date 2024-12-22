@@ -124,17 +124,19 @@ class RetoLiterario(App):
         self.continuar = 0
 
     def guardar_progreso(self):
-        # Clave específica por colección
         clave_progreso = f'progreso_{self.nombre_coleccion}'
         store.put(
             clave_progreso,
             puntaje=self.puntaje,
             errores=self.errores,
-            capitulo=self.capitulo,
             indice_pregunta=self.indice_pregunta,
             continuar=self.continuar,
-            coleccion=self.nombre_coleccion
+            coleccion=self.nombre_coleccion,
+            tomos=self.tomos,
+            total_preguntas=self.total_preguntas  # Agregamos total_preguntas
         )
+        self.actualizar_puntaje_total()
+
 
     def seleccionar_json(self, nombre_json):
         """
