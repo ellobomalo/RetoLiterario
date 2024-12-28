@@ -45,7 +45,6 @@ ScreenManager:
                     width: '120dp'
                     on_release: 
                         app.seleccionar_json('Literatura_universal.json')
-                        app.cambiar_a_juego()    
 
                 Button:
                     text: "Literatura\n Latinoamericana"
@@ -56,10 +55,9 @@ ScreenManager:
                     width: '120dp'
                     on_release: 
                         app.seleccionar_json('Latinoamericana.json')
-                        app.cambiar_a_juego()
 
                 Button:
-                    text: "Literatura\n argentinaa"
+                    text: "Literatura\n argentina"
                     font_size: '14sp'
                     background_color: (0.5, 0.3, 0.2, 1)
                     size_hint: (None, None)
@@ -67,7 +65,6 @@ ScreenManager:
                     width: '120dp'
                     on_release: 
                         app.seleccionar_json('Literatura_argentina.json')
-                        app.cambiar_a_juego()
 
                 Widget:
                     size_hint_x: 0.2
@@ -140,15 +137,16 @@ ScreenManager:
             Image:
                 id: libro_abierto
                 source: 'img/libro_abierto.png'
-                size_hint_y: 0.3
+                size_hint_y: 0.2  # Reducir el tamaño del libro abierto
                 size_mode: "contain"  # Mantiene la relación de aspecto dentro del tamaño especificado
+
             Label:
                 id: pregunta_label
                 text: "Aquí irá la pregunta"
                 font_size: '24sp'
                 halign: 'center'
                 size_hint_y: None
-                height: '60dp'
+                height: self.texture_size[1] + 10  # Ajustar la altura según el contenido, reducir el espacio
 
             BoxLayout:
                 orientation: 'vertical'
