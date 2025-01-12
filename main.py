@@ -13,6 +13,7 @@ from kivy.utils import platform
 from kivy.storage.jsonstore import JsonStore
 from kivy.uix.boxlayout import BoxLayout
 from kivy.uix.button import Button
+from threading import Thread
 
 # Definimos la ruta del archivo progreso.json según la plataforma
 if platform == 'android':
@@ -47,16 +48,27 @@ class RetoLiterario(App):
         print(f"Error: No se pudo cargar el sonido {nombre_archivo}.")
         return None
 
+    def cargar_sonidos_en_fondo(self):
+        """Carga los sonidos en segundo plano."""
+        def cargar():
+            self.sonido_puntaje = self.cargar_sonido('aplausos.wav')
+            self.sonido_correcto = self.cargar_sonido('bonus.wav')
+            self.sonido_incorrecto = self.cargar_sonido('pedo.wav')
+            print("Sonidos cargados correctamente.")
+
+        hilo = Thread(target=cargar)
+        hilo.start()
+
     def build(self):
-        print("Build: Inicializando aplicación y cargando sonidos...")
         Builder.load_file('retoliterario.kv')
         self.root = Builder.load_file(
             'retoliterario.kv')  # Cargar el archivo .kv
-        self.sonido_puntaje = self.cargar_sonido('aplausos.wav')
-        self.sonido_correcto = self.cargar_sonido('bonus.wav')
-        self.sonido_incorrecto = self.cargar_sonido('pedo.wav')
-        # Forzar actualización de pantalla
-        Clock.schedule_once(lambda dt: self.cambiar_a_pantalla_inicio(), 0.1)
+        print("Ya cargue la interfaz")
+        # Cargar sonidos en segundo plano
+        self.cargar_sonidos_en_fondo()
+        print("Cargando sonidos en segundo plano...")
+        # Cambiar a la pantalla de inicio después de una breve pausa
+        Clock.schedule_once(self.cambiar_a_pantalla_inicio, 0.1)
         return self.root
 
     def guardar_progreso(self):
@@ -448,7 +460,8 @@ class RetoLiterario(App):
         self.actualizar_tomos_visuales()
         self.cambiar_a_pantalla_inicio()
 
-    def cambiar_a_pantalla_inicio(self):
+    # dt none es opcional lo puedo llamar sin parametros
+    def cambiar_a_pantalla_inicio(self, dt=None):
         self.root.current = 'presentacion'
         self.nombre_coleccion = ""
         if self.root.ids.get('nombre_json'):
