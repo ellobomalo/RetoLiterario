@@ -1,12 +1,13 @@
 #:kivy 2.0.0
 ScreenManager:
     id: screen_manager
+    transition: SlideTransition()
 
     Screen:
         name: 'presentacion'
         BoxLayout:
             orientation: 'vertical'
-            padding: [20, 30, 20, 30]
+            padding: [20, 30, 20, 8]
             spacing: 10
 
             Label:
@@ -73,7 +74,7 @@ ScreenManager:
         name: 'juego'
         BoxLayout:
             orientation: 'vertical'
-            padding: [20, 30, 20, 30]
+            padding: [20, 30, 20, 10]
             spacing: 10
 
             Label:
@@ -83,11 +84,10 @@ ScreenManager:
                 halign: 'center'
                 size_hint_y: 0.1
 
-            # Tomos (Texto y Gráficos)
             BoxLayout:
                 orientation: 'vertical'
                 size_hint_y: None
-                height: '80dp'  # Ajusta el tamaño según sea necesario
+                height: '80dp'
                 spacing: 5
 
                 Label:
@@ -95,50 +95,59 @@ ScreenManager:
                     font_size: '16sp'
                     halign: 'center'
                     size_hint_y: None
-                    height: '20dp'  # Espacio reservado para el texto
+                    height: '20dp'
 
-                BoxLayout:
-                    orientation: 'horizontal'
-                    size_hint_y: None
-                    height: '40dp'
-                    spacing: 2  # Espaciado entre tomos
-                    
-                    Widget:
-                        id: espaciador_izquierdo
-                        size_hint_x: None  # Inicialmente sin espacio
-                        size_hint_x: 0.5  # Inicialmente centrado
+            GridLayout:
+                cols: 7
+                size_hint_y: None
+                height: '40dp'
+                spacing: 2
 
-                    Image:
-                        id: tomo_1
-                        source: 'img/tomo.png'
-                        opacity: 1  # Visible al inicio
-                    Image:
-                        id: tomo_2
-                        source: 'img/tomo.png'
-                        opacity: 1
-                    Image:
-                        id: tomo_3
-                        source: 'img/tomo.png'
-                        opacity: 1
-                    Image:
-                        id: tomo_4
-                        source: 'img/tomo.png'
-                        opacity: 1
-                    Image:
-                        id: tomo_5
-                        source: 'img/tomo.png'
-                        opacity: 1
-                        
-                    Widget:
-                        id: espaciador_derecho
-                        size_hint_x: None  # Inicialmente sin espacio 
-                        #size_hint_x: 0.5  # Inicialmente centrado
+                Widget:
+                    id: espaciador_izquierdo
+                    size_hint_x: None
+                    width: 0
+
+                Image:
+                    id: tomo_1
+                    source: 'img/tomo.png'
+                    opacity: 1
+
+                Image:
+                    id: tomo_2
+                    source: 'img/tomo.png'
+                    opacity: 1
+
+                Image:
+                    id: tomo_3
+                    source: 'img/tomo.png'
+                    opacity: 1
+
+                Image:
+                    id: tomo_4
+                    source: 'img/tomo.png'
+                    opacity: 1
+
+                Image:
+                    id: tomo_5
+                    source: 'img/tomo.png'
+                    opacity: 1
+
+                Widget:
+                    id: espaciador_derecho
+                    size_hint_x: None
+                    width: 0
+
+            Widget:
+                size_hint_y: 0.05
 
             Image:
                 id: libro_abierto
                 source: 'img/libro_abierto.png'
-                size_hint_y: 0.2  # Reducir el tamaño del libro abierto
-                size_mode: "contain"  # Mantiene la relación de aspecto dentro del tamaño especificado
+                size_hint_y: 0.25  # Aumentar ligeramente el tamaño vertical
+                size_hint_x: 0.25  # Aumentar ligeramente el tamaño horizontal
+                size_mode: "contain"
+                pos_hint: {"center_x": 0.5, "center_y": 0.5}  # Centrar la imagen
 
             Label:
                 id: pregunta_label
@@ -146,7 +155,7 @@ ScreenManager:
                 font_size: '24sp'
                 halign: 'center'
                 size_hint_y: None
-                height: self.texture_size[1] + 10  # Ajustar la altura según el contenido, reducir el espacio
+                height: self.texture_size[1] + 10
 
             BoxLayout:
                 orientation: 'vertical'

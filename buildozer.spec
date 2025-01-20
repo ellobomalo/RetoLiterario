@@ -12,13 +12,13 @@ package.domain = org.test
 source.dir = .
 
 # (str) Presplash screen used for loading the application
-#presplash.filename = img/splash_screen.png
+presplash.filename = img/splash_screen.png
 
 # (str) Icon of the application
 icon.filename = img/icono_app.png
 
 # (str) Presplash color (for example: #ff0000)
-presplash.color = #FFFFFF
+#presplash.color = #FFFFFF
 
 # (list) Source files to include (let empty to include all the files)
 source.include_exts = py,png,jpg,kv,atlas,json,wav,mp3  # Añadimos wav y mp3
