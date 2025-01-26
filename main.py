@@ -85,10 +85,10 @@ class RetoLiterario(App):
 
     def on_touch_down(self, touch):
         if self.root.current == 'juego':
-            if touch.dx > 40:
+            if (touch.dx > 40):
                 self.root.transition.direction = 'right'
                 self.cambiar_a_pantalla_inicio()
-            elif touch.dx < -40:
+            elif (touch.dx < -40):
                 self.root.transition.direction = 'left'
                 self.root.current = 'juego'
                 self.cargar_pregunta()
@@ -102,7 +102,6 @@ class RetoLiterario(App):
             errores=self.errores[self.nombre_coleccion],
             indice_pregunta=self.indice_pregunta[self.nombre_coleccion],
             continuar=self.continuar[self.nombre_coleccion],
-            coleccion=self.nombre_coleccion,
             # Guardar la cantidad de tomos restantes
             tomos=self.tomos[self.nombre_coleccion],
             total_preguntas=self.total_preguntas[self.nombre_coleccion]
@@ -379,7 +378,7 @@ class RetoLiterario(App):
                     self.mostrar_mensaje_ultimo_tomo()
                 if self.tomos[self.nombre_coleccion] == 0:
                     if self.continuar[self.nombre_coleccion] < self.total_preguntas[self.nombre_coleccion]:
-                        self.mostrar_popup_victoria()
+                        self.mostrar_popup_juego_perdido()
                     return
             self.mostrar_mensaje_erroneo(button)
             self.guardar_progreso()
@@ -470,6 +469,40 @@ class RetoLiterario(App):
         )
         self.popup_victoria.open()
         self.reproducir_sonido(self.sonido_puntaje)  # Reproducir aplausos
+
+    def mostrar_popup_juego_perdido(self):
+        """Muestra el popup de juego perdido."""
+        mensaje = (
+            "¡Has perdido el juego!\n\n"
+            "Te has quedado sin tomos.\n"
+            "Puedes reiniciar el juego o salir."
+        )
+        layout = BoxLayout(orientation='vertical', padding=20, spacing=10)
+
+        label = Label(text=mensaje, halign='center', valign='middle')
+        label.bind(size=label.setter('text_size'))
+        layout.add_widget(label)
+
+        boton_reiniciar = Button(
+            text='Reiniciar Juego',
+            size_hint=(1, 0.2),
+            on_release=lambda x: self.reiniciar_juego(self.popup_juego_perdido)
+        )
+        boton_salir = Button(
+            text='Salir',
+            size_hint=(1, 0.2),
+            on_release=lambda x: App.get_running_app().stop()
+        )
+        layout.add_widget(boton_reiniciar)
+        layout.add_widget(boton_salir)
+
+        self.popup_juego_perdido = Popup(
+            title='Juego Perdido',
+            content=layout,
+            size_hint=(0.8, 0.6),
+            auto_dismiss=False
+        )
+        self.popup_juego_perdido.open()
 
     def reiniciar_juego(self, popup):
         """Reinicia el juego, cierra el popup y regresa a la pantalla de presentación."""
@@ -666,6 +699,42 @@ class RetoLiterario(App):
         except Exception as e:
             print(f"Error al obtener puntajes: {e}")
             return "Error al obtener puntajes.", 0
+
+    def mostrar_mensaje_ultimo_tomo(self):
+        """Muestra un mensaje cuando queda el último tomo y reproduce un sonido de manera continua."""
+        mensaje = (
+            "¡Atención! Solo te queda un tomo.\n"
+            "Debes responder correctamente para evitar perder el juego."
+        )
+        layout = BoxLayout(orientation='vertical', padding=20, spacing=10)
+        label = Label(text=mensaje, halign='center', valign='middle')
+        label.bind(size=label.setter('text_size'))
+        layout.add_widget(label)
+
+        boton_cerrar = Button(
+            text='Cerrar', size_hint=(1, 0.2),
+            on_release=lambda x: self.cerrar_popup_ultimo_tomo(popup)
+        )
+        layout.add_widget(boton_cerrar)
+
+        popup = Popup(
+            title='Último Tomo',
+            content=layout,
+            size_hint=(0.8, 0.6),
+            auto_dismiss=False
+        )
+        popup.open()
+
+        # Reproducir el sonido de manera continua
+        if self.sonido_ultimo_tomo:
+            self.sonido_ultimo_tomo.loop = True
+            self.sonido_ultimo_tomo.play()
+
+    def cerrar_popup_ultimo_tomo(self, popup):
+        """Cierra el popup y detiene el sonido."""
+        popup.dismiss()
+        if self.sonido_ultimo_tomo:
+            self.sonido_ultimo_tomo.stop()
 
 
 if __name__ == '__main__':

@@ -1,0 +1,233 @@
+#:kivy 2.0.0
+
+# Estilos globales
+<Label>:
+    font_name: app.font_path  # Usa una propiedad en la App
+<Button>:
+    font_name: app.font_path
+
+ScreenManager:
+    id: screen_manager
+
+    Screen:
+        name: 'presentacion'
+        BoxLayout:
+            orientation: 'vertical'
+            padding: [20, 30, 20, 8]
+            spacing: 10
+
+            Label:
+                text: "¡Bienvenido a\n Reto Literario!"
+                font_size: '40sp'
+                halign: 'center'
+                size_hint_y: 0.15
+
+            Image:
+                source: 'img/libro_presentacion.png'
+                size_hint_y: 0.3
+                fit_mode: 'contain'
+
+            Label:
+                text: "[size=24sp]Prepárate para un viaje \npor el mundo de los libros...[/size]\n[size=14sp]¿Podrás identificar \na todos los autores?[/size]"
+                markup: True
+                halign: 'center'
+                size_hint_y: None
+                height: self.texture_size[1] + 20
+
+            BoxLayout:
+                orientation: 'horizontal'
+                size_hint_y: 0.1
+                spacing: 15
+                padding: [10, 10, 10, 10]
+
+                Widget:
+                    size_hint_x: 0.2
+
+                Button:
+                    text: "Literatura\n Universal"
+                    font_size: '14sp'
+                    background_color: (0.5, 0.3, 0.2, 1)
+                    size_hint: (None, None)
+                    height: '60dp'
+                    width: '120dp'
+                    on_release: 
+                        app.seleccionar_json('Literatura_universal.json')
+
+                Button:
+                    text: "Literatura\n Latinoamericana"
+                    font_size: '14sp'
+                    background_color: (0.5, 0.3, 0.2, 1)
+                    size_hint: (None, None)
+                    height: '60dp'
+                    width: '120dp'
+                    on_release: 
+                        app.seleccionar_json('Latinoamericana.json')
+
+                Button:
+                    text: "Literatura\n argentina"
+                    font_size: '14sp'
+                    background_color: (0.5, 0.3, 0.2, 1)
+                    size_hint: (None, None)
+                    height: '60dp'
+                    width: '120dp'
+                    on_release: 
+                        app.seleccionar_json('Literatura_argentina.json')
+
+                Widget:
+                    size_hint_x: 0.2
+
+    Screen:
+        name: 'juego'
+        BoxLayout:
+            orientation: 'vertical'
+            padding: [20, 30, 20, 10]
+            spacing: 10
+
+            Label:
+                id: nombre_json
+                text: "nombre de coleccion"
+                font_size: '18sp'
+                halign: 'center'
+                size_hint_y: 0.1
+
+            BoxLayout:
+                orientation: 'vertical'
+                size_hint_y: None
+                height: '80dp'
+                spacing: 5
+
+                Label:
+                    text: "Tomos"
+                    font_size: '16sp'
+                    halign: 'center'
+                    size_hint_y: None
+                    height: '20dp'
+
+            GridLayout:
+                cols: 7
+                size_hint_y: None
+                height: '40dp'
+                spacing: 2
+
+                Widget:
+                    id: espaciador_izquierdo
+                    size_hint_x: None
+                    width: 0
+
+                Image:
+                    id: tomo_1
+                    source: 'img/tomo.png'
+                    opacity: 1
+
+                Image:
+                    id: tomo_2
+                    source: 'img/tomo.png'
+                    opacity: 1
+
+                Image:
+                    id: tomo_3
+                    source: 'img/tomo.png'
+                    opacity: 1
+
+                Image:
+                    id: tomo_4
+                    source: 'img/tomo.png'
+                    opacity: 1
+
+                Image:
+                    id: tomo_5
+                    source: 'img/tomo.png'
+                    opacity: 1
+
+                Widget:
+                    id: espaciador_derecho
+                    size_hint_x: None
+                    width: 0
+
+            Widget:
+                size_hint_y: 0.05
+
+            Image:
+                id: libro_abierto
+                source: 'img/libro_abierto.png'
+                size_hint_y: 0.25  # Aumentar ligeramente el tamaño vertical
+                size_hint_x: 0.25  # Aumentar ligeramente el tamaño horizontal
+                size_mode: "contain"
+                pos_hint: {"center_x": 0.5, "center_y": 0.5}  # Centrar la imagen
+
+            Label:
+                id: pregunta_label
+                text: "Aquí irá la pregunta"
+                font_size: '24sp'
+                halign: 'center'
+                size_hint_y: None
+                height: self.texture_size[1] + 10
+
+            BoxLayout:
+                orientation: 'vertical'
+                spacing: 10
+                padding: [10, 10]
+
+                Button:
+                    id: btn_opcion_1
+                    text: "Opción 1"
+                    font_size: '18sp'
+                    size_hint_y: None
+                    height: '50dp'
+                    on_release: app.verificar_respuesta(self)
+
+                Button:
+                    id: btn_opcion_2
+                    text: "Opción 2"
+                    font_size: '18sp'
+                    size_hint_y: None
+                    height: '50dp'
+                    on_release: app.verificar_respuesta(self)
+
+                Button:
+                    id: btn_opcion_3
+                    text: "Opción 3"
+                    font_size: '18sp'
+                    size_hint_y: None
+                    height: '50dp'
+                    on_release: app.verificar_respuesta(self)
+
+            BoxLayout:
+                orientation: 'horizontal'
+                size_hint_y: None
+                height: '60dp'
+                spacing: 15
+                padding: [10, 10]
+
+                Widget:
+                    size_hint_x: 0.2
+
+                Button:
+                    text: "Puntaje"
+                    font_size: '14sp'
+                    background_color: (0.5, 0.3, 0.2, 1)
+                    size_hint: (None, None)
+                    height: '60dp'
+                    width: '120dp'
+                    on_release: app.mostrar_puntaje()
+
+                Button:
+                    text: "Instrucciones"
+                    font_size: '14sp'
+                    background_color: (0.5, 0.3, 0.2, 1)
+                    size_hint: (None, None)
+                    height: '60dp'
+                    width: '120dp'
+                    on_release: app.instrucciones()
+
+                Button:
+                    text: "Salir"
+                    font_size: '14sp'
+                    background_color: (0.5, 0.3, 0.2, 1)
+                    size_hint: (None, None)
+                    height: '60dp'
+                    width: '120dp'
+                    on_release: app.salir_app()
+
+                Widget:
+                    size_hint_x: 0.2
