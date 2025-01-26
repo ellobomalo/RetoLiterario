@@ -471,9 +471,11 @@ class RetoLiterario(App):
         self.reproducir_sonido(self.sonido_puntaje)  # Reproducir aplausos
 
     def mostrar_popup_juego_perdido(self):
-        """Muestra el popup de juego perdido."""
+        """Muestra el popup de juego perdido con puntaje y errores totales."""
         mensaje = (
             "¡Has perdido el juego!\n\n"
+            f"Puntaje obtenido: {self.puntaje_total}\n"
+            f"Errores cometidos: {self.errores_totales}\n\n"
             "Te has quedado sin tomos.\n"
             "Puedes reiniciar el juego o salir."
         )
@@ -526,6 +528,9 @@ class RetoLiterario(App):
 
         # Cambiar a la pantalla inicial
         Clock.schedule_once(lambda dt: self.cambiar_a_pantalla_inicio())
+
+        # Actualizar la cantidad de tomos
+        self.actualizar_tomos_visuales()
 
     def mostrar_mensaje(self, titulo, mensaje):
         """Muestra un mensaje simple en un popup."""
@@ -682,12 +687,16 @@ class RetoLiterario(App):
 
             for clave in store.keys():
                 progreso = store.get(clave)
-                coleccion = progreso.get('coleccion', 'Sin Nombre')
+                coleccion = progreso.get(
+                    'coleccion', clave.replace('progreso_', ''))
                 puntaje = progreso.get('puntaje', 0)
                 errores = progreso.get('errores', 0)
 
+                # Formatear el nombre de la colección para mostrarlo correctamente
+                nombre_coleccion = coleccion.replace('_', ' ').title()
+
                 resultados.append(
-                    f"{coleccion}: {puntaje} puntos, {errores} errores"
+                    f"{nombre_coleccion}: {puntaje} puntos, {errores} errores"
                 )
                 puntaje_total += puntaje
                 errores_totales += errores
